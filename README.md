@@ -148,8 +148,6 @@ maden-store/
 │       └── shipping-and-payments.twig  # Shipping info
 ```
 
-// ...existing code...
-
 ## 📝 Libraries Used
 
 - **Alpine.js** - Reactive UI framework
@@ -157,7 +155,6 @@ maden-store/
 - **Swiper.js** - Touch slider
 - **PhotoSwipe** - Image lightbox
 - **Vite** - Build tool
-- **Vitest** - Unit testing
 
 ## 🧩 Components Architecture
 
@@ -165,12 +162,6 @@ maden-store/
 
 - `custom-slider` - Reusable Swiper.js wrapper
 - `gift-service` - Gift product selection component
-
-### Alpine.js Components
-
-- `productPage` - Product page state management
-- `cart` - Shopping cart functionality
-- `search` - Search interface
 
 ### Twig Components
 
@@ -183,4 +174,3 @@ maden-store/
 - `vite.config.js` - Build configuration and asset processing
 - `tailwind.config.js` - Custom design system and utilities
 - `package.json` - Dependencies and build scripts
-- `theme.json` - Zid theme settings and metadata
