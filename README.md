@@ -1,1 +1,0 @@
-A modern SDK theme designed for the Maden Store, combining efficiency with elegant design.
