@@ -96,11 +96,13 @@
     "products_list_filter_price_to": "To",
 
     "products_list_result": "Total products",
+    "wish": "Wishlist",
 
     "products_list_result_products": "products",
     "empty_cart": "Cart is empty",
     "cart_sidebar_title": "Cart items",
-    "go_to_cart": "Show cart",
+    "searcht":"Search",
+    "cart": "Cart",
     "apply_successfully": "Successfully applied",
     "cart_proceed": "PROCEED TO CHECKOUT",
     "remove": "Remove",

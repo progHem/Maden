@@ -82,7 +82,7 @@ class CustomSlider extends HTMLElement {
       });
 
       swiperContainer = document.createElement("div");
-      swiperContainer.className = "swiper h-full";
+      swiperContainer.className = "swiper";
       swiperContainer.appendChild(wrapper);
 
       this.insertBefore(swiperContainer, this.firstChild);

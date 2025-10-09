@@ -228,7 +228,11 @@ custom-slider[data-type="blogs"]:not(.swiper-initialized) {
 .thumbs-swiper .swiper-slide:hover > div {
     border-color: #9ca3af;
 }
-
+@media (min-width: 1024px) {
+    .thumbs-swiper .swiper {
+        height: 400px;
+    }
+}
 
 /* Thumbnail container styles */
 .thumbs-swiper .swiper{

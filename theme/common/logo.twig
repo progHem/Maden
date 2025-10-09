@@ -1,0 +1,14 @@
+<div class="items-center lg:justify-center lg:order-1 {{ class }}">
+    <a class="lg:w-20 py-1" href="/" aria-label="Go to homepage">
+        <img 
+            src="{{ imageUrl(logo, { h: 80, q: 80 }) }}"
+            srcset="{{ imageUrl(logo, { h: 80, q: 80 }) }} 1x, {{ imageUrl(logoSrc, { h: 160, q: 80 }) }} 2x"
+            width="100"
+            height="100"
+            alt="{{ store.name }}"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+        />
+    </a>
+</div>

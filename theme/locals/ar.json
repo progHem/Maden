@@ -1,6 +1,7 @@
 {
     "home_title": "الصفحة الرئيسية",
     "home": "الرئيسية",
+    "menu": "القائمة",
     "products": "المنتجات",
     "reviews": "التقييمات",
     "reviews_count": "عدد التقييمات",
@@ -62,6 +63,7 @@
     "choose": "اختر",
     "customer": "عميل",
     "watch":"هذا المنتج شاهده اكثر من",
+    "searcht":"البحث",
 
     "products_search_result": "نتائج البحث عن",
     "products_more": "عرض المزيد",
@@ -97,7 +99,7 @@
     "empty_cart": "سلة التسوق فارغة",
     "cart_sidebar_title": "محتويات السلة",
     "cart_proceed": "متابعة الشراء",
-    "go_to_cart": "عرض السلة",
+    "cart": "السلة",
     "add_to_cart": "اضافة للسلة",
     "multiple_selection": "خيارات متعددة",
 
@@ -192,7 +194,7 @@
     "navBar": {
         "allProducts": "جميع المنتجات"
     },
-
+    "wish": "المفضلة",
     "footer_vat_number": "الرقم الضريبي:",
     "footer_commercial_registration_number": "رقم السجل التجاري:",
     "title_404": "لم يتم إيجاد الصفحة",

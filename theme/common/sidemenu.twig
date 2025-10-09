@@ -1,9 +1,9 @@
-<div x-data="{show: false}" class="lg:hidden flex">
-    <button aria-label="open" style="outline:none !important" x-show="!show" @click="show = !show">
+<div x-data="{show: false}" class="flex">
+    <button aria-label="open" class="flex" style="outline:none !important" x-show="!show" @click="show = !show">
         <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M2.75 11H19.25M2.75 16.5H19.25M2.75 5.5H19.25" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-
+        <span class="font-semibold lg:block text-lg px-2 hidden">{{ locals.menu }}</span>
     </button>
     <button aria-label="close" style="outline:none !important" :class="show ? '!block' : 'hidden'" class="hidden" @click="show = false">
         <svg class="" width="24" height="24" viewBox="0 0 24 24">
@@ -18,7 +18,7 @@
     x-transition:leave-start="transform rtl:origin-right ltr:origin-left ltr:translate-x-0"
     x-transition:leave-end="transform rtl:origin-right ltr:origin-left rtl:translate-x-full ltr:-translate-x-full"
     x-init="() => { $el.classList.remove('hidden');$el.classList.add('flex') }"
-    class="flex-col items-start hidden rtl px-4 py-2 fixed rtl:right-0 ltr:left-0 w-full h-full top-14  md:top-20 bg-white z-50 overflow-auto">
+    class="flex-col items-start hidden rtl px-4 py-2 fixed rtl:right-0 ltr:left-0 w-9/12 h-full top-14  md:top-20 bg-white z-50 overflow-auto">
     <h2 class="font-semibold  mt-8 text-lg p-2.5 text-start w-full uppercase">{{ locals.home.shop }}</h2>
     <ul class="flex flex-col w-full mb-4">
     {% for link in settings.links_1_links %}

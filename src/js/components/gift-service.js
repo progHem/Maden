@@ -123,9 +123,29 @@ class GiftService extends HTMLElement {
     const buttons = this.querySelectorAll(".product-toggle-btn");
     buttons.forEach((btn) => {
       btn.addEventListener("click", (e) => {
-        const productData = e.target.getAttribute("data-product");
-        const product = JSON.parse(productData);
-        this.toggleProduct(product);
+        e.preventDefault();
+        e.stopPropagation();
+
+        // Get the button element (might be clicked on child element)
+        const button = e.target.closest(".product-toggle-btn");
+        if (!button) return;
+
+        const productData = button.getAttribute("data-product");
+        if (!productData) {
+          console.error("No product data found on button");
+          return;
+        }
+
+        try {
+          const product = JSON.parse(productData);
+          if (!product || !product.id) {
+            console.error("Invalid product data:", product);
+            return;
+          }
+          this.toggleProduct(product);
+        } catch (error) {
+          console.error("Failed to parse product data:", error);
+        }
       });
     });
   }
@@ -161,13 +181,18 @@ class GiftService extends HTMLElement {
   }
 
   async toggleProduct(product) {
+    if (!product || !product.id) {
+      console.error("Invalid product passed to toggleProduct:", product);
+      return;
+    }
+
     if (this.isLoading || this.isAdded(product.id)) return;
 
     await this.addToCart(product);
   }
 
   async addToCart(product) {
-    if (this.isLoading) return;
+    if (this.isLoading || !product || !product.id) return;
 
     this.isLoading = true;
 
@@ -197,9 +222,13 @@ class GiftService extends HTMLElement {
             },
           })
         );
+      } else {
+        this.showToast("خطأ في الإضافة", "error");
+        if (spinner) spinner.classList.add("hidden");
       }
     } catch (error) {
       console.error("Gift service add error:", error);
+      this.showToast("خطأ في الإضافة", "error");
       if (spinner) spinner.classList.add("hidden");
     } finally {
       this.isLoading = false;
