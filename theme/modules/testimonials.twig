@@ -1,0 +1,118 @@
+<section section-id="{{ sectionId }}" class="testimonials py-8">
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between mb-6">
+      {% include 'heading.twig' with {'title': settings.title, 'subtitle': settings.subtitle, 'subclass': 'text-xs', 'tclass':'text-primary'} %}
+      <div class="flex gap-2">
+        <button class="swiper-button-next-{{ sectionId }} transition-opacity" aria-label="Next">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" fill="white"/>
+            <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" stroke="#F2F2F2" stroke-width="0.5"/>
+            <path d="M8.25 16.5L13.75 11L8.25 5.5" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="swiper-button-prev-{{ sectionId }} transition-opacity" aria-label="Previous">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" class="rotate-180">
+            <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" fill="white"/>
+            <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" stroke="#F2F2F2" stroke-width="0.5"/>
+            <path d="M8.25 16.5L13.75 11L8.25 5.5" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <custom-slider 
+      config='{"slidesPerView": 1.8, "spaceBetween": 16, "autoplay": {"delay": 5000, "disableOnInteraction": false, "pauseOnMouseEnter": true}, "breakpoints": {"768": {"slidesPerView": 2, "spaceBetween": 20}, "1024": {"slidesPerView": 3, "spaceBetween": 24}}}' 
+      navigation 
+      section-id="{{ sectionId }}">
+      {% for testimonial in settings.testimonials %}
+        <div class="swiper-slide h-auto">
+          <div class="h-full bg-gray-50 rounded-lg p-6 flex flex-col gap-4">
+            <div class="flex justify-center">
+              {% include 'product-rating.twig' with {'rating': testimonial.stars} %}
+            </div>
+            
+            <p class="text-sm text-gray-700 flex-1 line-clamp-4">{{ testimonial.text }}</p>
+            
+            <div class="text-center pt-4 border-t border-gray-200">
+              <h4 class="text-base font-semibold text-primary">{{ testimonial.name }}</h4>
+              {% if testimonial.date %}
+                <p class="text-xs text-gray-500 mt-1" x-data x-text="$relativeTime('{{ testimonial.date }}')">
+                  {{ testimonial.date }}
+                </p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </custom-slider>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": {
+    "ar": "أراء العملاء",
+    "en": "Testimonials"
+  },
+  "icon": "fal fa-star",
+  "display": true,
+  "settings": {
+    "title": {
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      }
+    },
+    "subtitle": {
+      "type": "text",
+      "label": {
+        "ar": "النص الفرعي",
+        "en": "Subtitle"
+      }
+    },
+    "testimonials": {
+      "type": "list",
+      "noLabel": true,
+      "maxItems": 12,
+      "settings_label": {
+        "ar": "رأي العميل",
+        "en": "Testimonial"
+      },
+      "settings": {
+        "name": {
+          "type": "text",
+          "label": {
+            "ar": "الإسم",
+            "en": "Name"
+          }
+        },
+        "date": {
+          "type": "text",
+          "label": {
+            "ar": "التاريخ",
+            "en": "Date"
+          }
+        },
+        "stars": {
+          "type": "range",
+          "label": {
+            "ar": "التقييم",
+            "en": "Rating"
+          },
+          "minimum": 0,
+          "maximum": 5,
+          "step": 1
+        },
+        "text": {
+          "type": "textarea",
+          "label": {
+            "ar": "النص",
+            "en": "Text"
+          }
+        }
+      }
+    }
+  }
+}
+{% endschema %}

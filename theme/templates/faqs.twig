@@ -1,0 +1,32 @@
+{% extends "layout.twig" %}
+
+{% block title %} {{ locals.faqs }} {% endblock %}
+
+{% block header %} {{ include('header.twig') }} {% endblock %}
+
+{% block main_content %}
+    <ul class="flex gap-2 p-4 text-sm lg:text-base">
+        <li><a href="/">{{ locals.home }}</a></li>/
+        <li><a class="font-semibold">{{ locals.faqs }}</a></li>
+    </ul>
+    <section class="px-4 py-6">
+
+        <div class="container mx-auto">
+                {% include 'heading.twig' with {'title' :locals.faqs } %}
+                <div class="faq-container">
+                {% for key, faq in faqs %}
+                    <div x-data="{ expanded: false }" id="faq{{ key }}" class="px-4">
+                        <button @click="expanded = !expanded" class="ltr:flex-row-reverse pb-2.5 mb-4 border-b flex items-baseline justify-between w-full">
+                            <span class="lg:text-base text-sm font-normal">{{ faq.question }}</span>
+                            <i :class="expanded ? 'light-icon-minus' : 'light-icon-plus'"></i>
+                        </button>
+                        <div x-show="expanded" x-cloak  x-collapse.duration.500ms class="text-[#50504F] flex flex-col items-start text-sm gap-2">
+                           {{ faq.answer|raw }}
+                        </div>
+                    </div>
+                {% endfor %}
+                </div>
+        </div>
+    </section>
+{% endblock %}
+{% block footer %} {{ include('footer.twig') }} {% endblock %}

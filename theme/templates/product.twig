@@ -1,0 +1,363 @@
+{% extends "layout.twig" %}
+
+{% block title %}{{ product.name|raw }}{% endblock %}
+
+{% block header %}{{ include('header.twig') }}{% endblock %}
+
+{% block main_content %}
+
+<div class="container mx-auto px-4 md:pt-6 product" 
+     x-data="productPage()" 
+     x-init="init()" data-product-id="{{ product.selected_product.id }}">
+    
+    <section class="product grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+
+        <div id="product-images" class="flex gap-2 md:gap-4 lg:sticky top-4">
+            
+            {# Thumbnails Slider - Vertical #}
+            <div class="w-1/4">
+                <custom-slider 
+                    data-type="product-thumbs"
+                    section-id="product-thumbs"
+                    config='{"spaceBetween": "8", "slidesPerView": "4", "watchOverflow": true, "watchSlidesVisibility": true, "watchSlidesProgress": true, "direction": "vertical"}'
+                    class="thumbs-swiper h-full">
+                    
+                    {% for key, image in product.selected_product.images %}
+                        <div class="border-2 rounded-lg overflow-hidden transition-all duration-200 cursor-pointer hover:border-primary">
+                            <img 
+                                src="{{ image.image.thumbnail }}" 
+                                alt="{{ product.name }}"
+                                class="w-full h-full object-cover bg-gray-50"
+                                loading="lazy"
+                            >
+                        </div>
+                    {% endfor %}
+                    
+                </custom-slider>
+            </div>
+
+            {# Main Slider #}
+            <div class="w-3/4">
+                <custom-slider 
+                    data-type="product-main"
+                    section-id="product-main"
+                    config='{"spaceBetween": 10, "loop": false, "watchOverflow": true,"watchSlidesVisibility": true,"watchSlidesProgress": true, "preventInteractionOnTransition": true}'
+                    thumbs="custom-slider[data-type='product-thumbs']"
+                    class="main-swiper">
+                    
+                    {% for key, image in product.selected_product.images %}
+                        <a 
+                            href="{{ image.image.large }}" 
+                            data-pswp-width="1000" 
+                            data-pswp-height="1000"
+                            class="block w-full overflow-hidden">
+                            <img 
+                                src="{{ image.image.large }}" 
+                                alt="{{ product.name }}"
+                                class="w-full h-full object-cover rounded-2xl"
+                                loading="{{ key == 0 ? 'eager' : 'lazy' }}"
+                            >
+                        </a>
+                    {% endfor %}
+                    
+                </custom-slider>
+            </div>
+            
+        </div>
+        <div class="product-details">
+            <div class="space-y-4">
+                
+                {# Badge #}
+                {% if product.badge %}
+                    {{ template_for_product_badge }}
+                {% endif %}
+
+                {# Title & Discount Badge #}
+                <div class="flex justify-between items-center">
+                    <h1 class="text-xl lg:text-2xl font-semibold">{{ product.name|raw }}</h1>
+                    {% if product.formatted_sale_price %}
+                        <div class="bg-custom-100 text-white text-sm px-4 py-1.5 rounded-full">
+                            {{ locals.product_discount }} {{ product.discount_percentage }}%
+                        </div>
+                    {% endif %}
+                </div>
+
+                {# Rating & Price #}
+                <div class="flex justify-between items-center">
+                    {% if product.rating %}
+                        {% include "product-rating.twig" with {'rating': product.rating.total_count} %}
+                    {% endif %}
+
+                    <div class="flex items-center gap-3">
+                        <div id="price" class="text-lg text-primary font-semibold">
+                            {{ product.selected_product.formatted_sale_price ? product.selected_product.formatted_sale_price : product.selected_product.formatted_price }}
+                        </div>
+                        {% if product.selected_product.formatted_sale_price %}
+                            <div id="old-price" class="text-base font-light line-through text-gray-400">
+                                {{ product.selected_product.formatted_price }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                {# Short Description #}
+                {% if product.short_description is not empty %}
+                    <div class="text-base font-light">
+                        <p>{{ product.short_description|raw }}</p>
+                    </div>
+                {% endif %}
+
+                {# View Counter #}
+                <div class="w-fit flex items-center gap-1 bg-custom-600 rounded-full px-4 py-1.5 text-xs font-light">
+                    <svg class="animate-pulse" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M1.71798 10.2898C1.64853 10.1027 1.64853 9.89691 1.71798 9.70981C2.3944 8.06969 3.54258 6.66735 5.01696 5.68056C6.49134 4.69378 8.22552 4.16699 9.99965 4.16699C11.7738 4.16699 13.508 4.69378 14.9823 5.68056C16.4567 6.66735 17.6049 8.06969 18.2813 9.70981C18.3508 9.89691 18.3508 10.1027 18.2813 10.2898C17.6049 11.9299 16.4567 13.3323 14.9823 14.3191C13.508 15.3058 11.7738 15.8326 9.99965 15.8326C8.22552 15.8326 6.49134 15.3058 5.01696 14.3191C3.54258 13.3323 2.3944 11.9299 1.71798 10.2898Z" stroke="#3D0B17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9.99965 12.4998C11.3804 12.4998 12.4996 11.3805 12.4996 9.99981C12.4996 8.6191 11.3804 7.49981 9.99965 7.49981C8.61894 7.49981 7.49965 8.6191 7.49965 9.99981C7.49965 11.3805 8.61894 12.4998 9.99965 12.4998Z" stroke="#3D0B17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    {{ locals.watch }}
+                    <span x-text="viewCount" class="font-semibold text-primary"></span>
+                    {{ locals.customer }}
+                </div>
+                
+                {# Sold Products Count #}
+                {% if product.sold_products_count %}
+                    <div class="product-count flex items-center gap-2 text-sm text-gray-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="21" viewBox="0 0 22 21" fill="none" class="flex-shrink-0">
+                            <path d="M8.12429 12.5359C8.68109 12.5359 9.2151 12.3147 9.60882 11.921C10.0025 11.5273 10.2237 10.9933 10.2237 10.4365C10.2237 9.2776 9.80384 8.75693 9.38395 7.91715C8.48371 6.11751 9.19584 4.51269 11.0635 2.87848C11.4834 4.97793 12.7431 6.9934 14.4226 8.33704C16.1022 9.68069 16.942 11.2763 16.942 12.9558C16.942 13.7278 16.7899 14.4922 16.4945 15.2054C16.1991 15.9186 15.7661 16.5667 15.2202 17.1125C14.6743 17.6584 14.0263 18.0914 13.3131 18.3868C12.5999 18.6822 11.8355 18.8343 11.0635 18.8343C10.2915 18.8343 9.52713 18.6822 8.81392 18.3868C8.10072 18.0914 7.45268 17.6584 6.90682 17.1125C6.36095 16.5667 5.92795 15.9186 5.63253 15.2054C5.33711 14.4922 5.18506 13.7278 5.18506 12.9558C5.18506 11.9876 5.54868 11.0294 6.02484 10.4365C6.02484 10.9933 6.24603 11.5273 6.63975 11.921C7.03347 12.3147 7.56748 12.5359 8.12429 12.5359Z" stroke="currentColor" stroke-width="1.25967" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        {% if product.sold_products_count == 1 %}
+                            <span>{{ locals.product_sold_more_than_1_times | format(product.sold_products_count) }}</span>
+                        {% elseif product.sold_products_count == 2 %}
+                            <span>{{ locals.product_sold_more_than_2_times | format(product.sold_products_count) }}</span>
+                        {% elseif product.sold_products_count < 11 %}
+                            <span>{{ locals.product_sold_more_than_10_times | format(product.sold_products_count) }}</span>
+                        {% else %}
+                            <span>{{ locals.product_sold_more_than_x_times | format(product.sold_products_count) }}</span>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                {# Gift Service #}
+                <gift-service></gift-service>
+
+                <form id="product-form" class="space-y-3" @submit.prevent="handleFormSubmit">
+                    <input id="product-id" type="hidden" name="product_id" value="{{ product.selected_product.id }}">
+                    
+                    {% include 'variants-list.twig' %}
+                    
+                    {# Custom Input Fields #}
+                    {% if product.has_custom_input_fields %}
+                        <div class="pt-4 border-b space-y-3">
+                            {{ template_for_product_custom_input_fields }}
+                        </div>
+                    {% endif %}
+
+                    <div class="grid grid-cols-3 gap-2">
+                        
+                        <div class="col-span-2 flex items-center gap-2">
+                            
+                            <div 
+                                x-show="isOutOfStock"
+                                x-cloak
+                                class="w-full px-4 py-2 border rounded-lg">
+                                <template x-if="!notifyLoading">
+                                    <div class="space-y-2">
+                                        <div class="flex items-center gap-2">
+                                            <i class="light-icon-alert-circle !text-2xl !text-black"></i>
+                                            <p class="font-medium text-sm">{{ locals.notify_me_title }}</p>
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <input 
+                                                x-model="notifyEmail" 
+                                                type="email" 
+                                                placeholder="{{ locals.notify_me_hint }}"
+                                                class="flex-1 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-black"
+                                                @keydown.enter="sendNotification()"
+                                            >
+                                            <button 
+                                                type="button"
+                                                @click="sendNotification()" 
+                                                class="px-4 py-2 bg-black text-white text-sm rounded-lg hover:bg-gray-800 transition">
+                                                {{ locals.notify_me_submit }}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template x-if="notifyLoading">
+                                    <div class="flex justify-center py-2">
+                                        <svg class="animate-spin h-6 w-6 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                        </svg>
+                                    </div>
+                                </template>
+                            </div>
+
+                            {# Add to Cart #}
+                            <div x-show="!isOutOfStock" x-cloak class="w-full">
+                                <button 
+                                    type="submit"
+                                    :disabled="isLoading"
+                                    class="w-full rounded-full py-2 flex justify-center items-center gap-2 font-normal transition-colors"
+                                    :class="isLoading ? 'bg-gray-300 cursor-not-allowed' : 'bg-primary text-white hover:bg-primary-dark'">
+                                    <svg 
+                                        x-show="isLoading" 
+                                        x-cloak
+                                        class="animate-spin h-5 w-5 text-white" 
+                                        xmlns="http://www.w3.org/2000/svg" 
+                                        fill="none" 
+                                        viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                    <span>{{ locals.add_to_cart }}</span>
+                                </button>
+                                {# Apple Pay Button #}
+                                <div class="section-apple-pay-button">
+                                    {{ template_for_product_apple_pay_button }}
+                                </div>
+                            </div>
+                        </div>
+
+                        {# Quantity Selector #}
+                        {% if product.selected_product.is_infinite or product.selected_product.quantity > 0 %}
+                            <div x-show="!isOutOfStock"
+                                x-cloak class="flex items-center justify-between rounded-full bg-custom-600 px-2.5">
+                                <button type="button" x-on:click="quantity < maxQuantity && quantity++" class="text-2xl flex justify-center items-center w-12 text-primary">+</button>
+                                <input x-model="quantity" id="product-quantity" name="quantity" type="text" max="maxQuantity" 
+                                    min="1" pattern="^([0-9])+$" class="text-center text-xl outline-none bg-transparent w-full" style="outline: none;">
+                                <button type="button" x-on:click="quantity > 1 && quantity--" class="text-2xl flex justify-center items-center w-12 text-primary">-</button>
+                            </div>
+                        {% endif %}
+                    </div>
+                </form>
+
+                <div class="pt-2 space-y-2">
+                    <div class="product-loyality-widget text-sm">
+                        {{ template_for_product_loyalty_points_widget }}
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        {{ template_for_product_payments_widget }}
+                    </div>
+                </div>
+                
+                {# Bundle Offer #}
+                {% if product.bundle_offer %}
+                    <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="22" viewBox="0 0 533 428" class="flex-shrink-0">
+                            <path fill="#09BD81" d="M297.237093,218.482 L297.241,427.362 L202.042,427.362 C191.4009,427.362 182.44,418.401 182.44,407.76 L182.44,407.76 L182.44,333.28 L265.878093,218.482 L297.237093,218.482 Z M390.201,218.48 L390.201,427.36 L325.24,427.36 L325.24,218.48 L390.201,218.48 Z M533.001,218.478 L533.001,407.758 C533.001,418.3991 524.04,427.36 513.399,427.36 L513.399,427.36 L418.2,427.36 L418.2,218.478 L533.001,218.478 Z M233.957,79.0405 C240.117,70.0795 252.4371,68.3998 261.398,74.56 L261.398,74.56 L293.32,98.08 C302.279,104.242 304.5172,116.5621 297.8024,125.523 L297.8024,125.523 L85.0024,418.963 C78.8424,427.924 66.5223,429.6037 57.5614,423.4435 L57.5614,423.4435 L25.0814,399.9235 C16.1204,393.7635 14.4407,381.4434 20.6009,372.4825 L20.6009,372.4825 L49.7139,332.1585 C40.7529,331.0414 31.7917,327.6821 23.9519,322.0805 C11.0689,313.1195 3.2292,299.6815 0.9909,284.5605 C-1.2471,269.4395 2.671,253.7595 11.6319,241.4395 C37.3899,206.1586 71.5499,206.1586 105.1519,210.0805 C91.152,178.7205 80.511,146.8025 106.273,111.5215 C115.234,98.6425 128.672,90.8023 143.793,88.0015 C159.473,85.7595 174.594,89.1186 186.914,98.0795 C194.758,103.6805 200.9141,110.9621 204.836,119.3605 L204.836,119.3605 Z M80.5191,239.762 C61.4761,239.762 48.5971,244.242 37.3981,259.922 C32.91759,266.082 31.2379,272.8008 32.359,280.082 L32.359,280.082 C33.48019,286.8046 36.83949,292.965 42.99969,297.4416 C54.76169,305.8438 70.99979,303.0428 79.96069,290.7228 L79.96069,290.7228 L114.67969,242.5628 L114.1211,242.5628 C101.2381,240.8831 90.0386,239.762 80.5191,239.762 Z M153.3195,118.24441 C151.6398,118.24441 150.5187,118.803 148.839,118.803 C142.121,119.924 135.9605,123.8418 131.48,130.002 L131.48,130.002 C114.67881,153.52192 122.51781,172.56092 138.20181,207.84192 C138.7604,207.84192 138.7604,208.40051 138.7604,208.40051 L138.7604,208.40051 L173.4794,160.80251 C177.95991,154.64251 179.6396,147.92371 178.5185,140.64251 C177.4014,133.36151 174.0421,127.20541 168.4405,123.28351 C163.9605,119.92411 158.9211,118.24441 153.3195,118.24441 Z M480.358,116.002 C497.061,116.002 510.6,129.541 510.6,146.24 C510.6,162.943 497.061,176.482 480.358,176.482 C463.659,176.482 450.12,162.943 450.12,146.24 C450.12,129.541 463.659,116.002 480.358,116.002 Z M475.886,11.282 C482.605,4.5632 493.2452,4.563 499.964,11.282 C506.6828,18.001 506.6828,28.6412 499.964,35.36 L499.964,35.36 L369.484,165.84 C366.1204,169.1994 361.6442,170.8791 357.722,170.8791 C353.7998,170.8791 349.3194,169.1994 345.96,165.84 L345.96,165.84 C339.2333,159.121 339.2333,148.4808 345.956,141.762 L345.956,141.762 Z M365.558,0.641 C382.261,0.641 395.8,14.18 395.8,30.879 C395.8,47.582 382.261,61.121 365.558,61.121 C348.859,61.121 335.32,47.582 335.32,30.879 C335.32,14.18 348.859,0.641 365.558,0.641 Z"/>
+                        </svg>
+                        <span class="font-medium">{{ product.bundle_offer.name }}</span>
+                    </div>
+                {% endif %}
+
+                {# Grouped Products #}
+                {{ template_for_product_grouped }}
+                <div class="accordions space-y-3">
+                    
+                    {# Description #}
+                    {% if product.description is not empty %}
+                        {% include 'accordion-item.twig' with {
+                            'title': locals.product_description,
+                            'content': product.description
+                        } %}
+                    {% endif %}
+                    
+                    {# Metafields #}
+                    {% if product.metafields %}
+                        {% for item in product.metafields %}
+                            {% include 'accordion-item.twig' with {
+                                'title': item.name[language.code] ?? item.name.ar,
+                                'content': item.value[language.code] ?? item.value.ar
+                            } %}
+                        {% endfor %}
+                    {% endif %}
+                    
+                    {# Reviews #}
+                    {% if store.is_product_reviews_enabled %}
+                        <div x-data="{ expanded: false, showAddReview: false }" class="pb-3">
+                            <button @click="expanded = !expanded" 
+                                    class="flex items-center justify-between w-full transition duration-300 px-2.5 py-3" 
+                                    :class="expanded ? 'bg-custom-100 text-white rounded-2xl' : 'border-b border-b-black/20'">
+                                <span class="text-lg font-semibold">{{ locals.reviews }}</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none" 
+                                     class="transition-transform duration-300" 
+                                     :class="expanded ? 'rotate-180' : ''">
+                                    <path d="M6 9.5L12 15.5L18 9.5" :stroke="expanded ? 'white' : 'black'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <div x-show="expanded" x-collapse.duration.500ms x-cloak>
+                                <div class="text-sm prose max-w-none py-2.5 font-light">
+                                    <div class="flex justify-between items-center mb-4">
+                                        <h2 class="text-black font-bold text-xl lg:text-2xl">{{ locals.reviews }}</h2>
+                                        <button type="button" 
+                                                @click="showAddReview = true"
+                                                class="bg-black flex gap-1 items-center px-2.5 py-1 rounded-md text-sm text-white">
+                                            <span>+</span> {{ locals.add_product_review }}
+                                        </button>
+                                    </div>
+                                    {% if product.reviews %}
+                                        {% include 'customer-reviews.twig' with {'reviews': product.reviews.data} %}
+                                    {% else %}
+                                        <p class="py-4 text-sm text-center">{{ locals.product_no_reviews }}</p>
+                                    {% endif %}
+                                    {% include 'customer-reviews-add.twig' with {'product': product} %}
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {# Questions #}
+                    <div x-data="{ expanded: false, showAddQuestion: false }" class="pb-3">
+                        <button @click="expanded = !expanded" 
+                                class="flex items-center justify-between w-full transition duration-300 px-2.5 py-3" 
+                                :class="expanded ? 'bg-custom-100 text-white rounded-2xl' : 'border-b border-b-black/20'">
+                            <span class="text-lg font-semibold">{{ locals.questions }}</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none" 
+                                 class="transition-transform duration-300" 
+                                 :class="expanded ? 'rotate-180' : ''">
+                                <path d="M6 9.5L12 15.5L18 9.5" :stroke="expanded ? 'white' : 'black'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <div x-show="expanded" x-collapse.duration.500ms x-cloak>
+                            <div class="text-sm prose max-w-none py-2.5 font-light">
+                                {% if product.questions is not empty %}
+                                    {% include 'product-questions.twig' with {'questions': product.questions} %}
+                                {% else %}
+                                    <div class="text-center py-8">
+                                        <p class="text-gray-500">{{ locals.product_question_empty }}</p>
+                                        <p class="text-gray-400 text-xs mt-1">{{ locals.product_question_empty_note }}</p>
+                                    </div>
+                                {% endif %}
+                                <button type="button" 
+                                        @click="showAddQuestion = true"
+                                        class="mx-auto mt-2.5 bg-black flex gap-1 items-center px-2.5 py-1 rounded-md text-sm text-white">
+                                    <span>+</span> {{ locals.add_product_question }}
+                                </button>
+                                {% include 'product-question-add.twig' with {'product': product} %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                {# SKU #}
+                {% if product.selected_product.sku %}
+                    <p class="product-sku text-sm text-gray-500">
+                        {{ locals.product_sku }}: <span class="font-medium">{{ product.selected_product.sku }}</span>
+                    </p>
+                {% endif %}
+                
+            </div>
+        </div>
+        
+    </section>
+    
+</div>
+{% endblock %}
+
+{% block footer_scripts %}
+{{ product_view_scripts|raw }}
+
+{% endblock %}
+
+{% block footer %}{{ include('footer.twig') }}{% endblock %}

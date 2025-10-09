@@ -1,0 +1,328 @@
+{% extends "layout.twig" %}
+{% block top_scripts %}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css">
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.3/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js"></script>
+{% endblock %}
+
+{% block title %} {{ locals.cart.title }} {% endblock %}
+{% block header %} {{ include('header.twig') }} {% endblock %}
+{% block main_content %}
+<style>
+    button:focus, input:focus {outline: none;}
+    .gift-card .btn.btn-lg.btn-block{
+        border: 1px solid #e5e7eb !important;
+        border-radius: 0px !important;
+        padding: 5px !important;
+        font-size: 17px !important;
+    }
+    .gift-card .btn.btn-lg.btn-block {
+        font-weight:bold
+    }
+    .btn.btn-outline-primary.gift-card__button{
+        border-color: #000 !important;
+        color: #000 !important;
+    }
+    .btn.btn-primary.gift-card__button{
+        border-color: #000 !important;
+        background-color: #000 !important;
+        color: #fff !important;
+    }
+</style>
+<ul class="flex gap-2 p-4 text-sm lg:text-base almarai !text-black">
+    <li><a href="/" class="!text-black">{{ locals.home }}</a></li>/
+    <li><a class="font-semibold">{{ locals.cart_view_title }}</a></li>
+</ul>
+<section class="!px-[1rem] lg:!px-[50px] ping">
+      <div class="max-w-7xl px-2 lg:px-0 mx-auto">
+        <h2 class="font-semibold text-xl mb-2 !text-start {{ cart.products_count <= 0 ? 'hidden' : '' }}">{{ locals.cart_view_title }}</h2>
+        <div class="cart__empty !my-[2rem] {{ cart.products_count <= 0 ? 'flex flex-col justify-center items-center' : 'hidden'}}">
+            <p class="cart__empty-text my-3 text-black-50 lg:text-xl">{{ locals.empty_cart }}</p>
+            <a href="/" class="bg-black !no-underline px-6 !py-[0.5rem] rounded text-white hover:opacity-60 transition duration-300 cart__empty-btn">{{ locals.cart_back_to_store }}</a>
+        </div>
+        <div class="lg:pt-7 grid grid-cols-12 {{ cart.products_count <= 0 ? 'hidden' : '' }}">
+            <div class="lg:col-span-5 col-span-12 pt-2.5 lg:pr-7 pb-7">
+            {% if cart.fee_shipping_discount_rules %}
+                <div class="px-4">            
+                    <div class="discount-progress-linear w-full h-[18px] rounded-lg relative">              
+                        <div class="progress-bar free-shipping-rule-progress max-w-full" 
+                            style="width: {{ cart.fee_shipping_discount_rules.conditions_subtotal.products_subtotal_percentage_from_min }}%">
+                            {% if cart.fee_shipping_discount_rules.conditions_subtotal.products_subtotal_percentage_from_min > 0 %}
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck-electric">
+                                    <path d="M14 19V7a2 2 0 0 0-2-2H9"/>
+                                    <path d="M15 19H9"/>
+                                    <path d="M19 19h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/>
+                                    <path d="M2 13v5a1 1 0 0 0 1 1h2"/>
+                                    <path d="M4 3 2.15 5.15a.495.495 0 0 0 .35.86h2.15a.47.47 0 0 1 .35.86L3 9.02"/>
+                                    <circle cx="17" cy="19" r="2"/>
+                                    <circle cx="7" cy="19" r="2"/>
+                                </svg>
+                            {% endif %}
+                            <span class="text-xs text-center text-white font-bold w-full">
+                                {% if cart.fee_shipping_discount_rules.conditions_subtotal.products_subtotal_percentage_from_min > 100 %}
+                                    100%
+                                {% else %}
+                                    {{ cart.fee_shipping_discount_rules.conditions_subtotal.products_subtotal_percentage_from_min }}%
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    <p class="message text-xs ping text-zGray4 font-semibold text-center">
+                        {{ cart.fee_shipping_discount_rules.conditions_subtotal.status.message }}
+                    </p>
+                </div>
+            {% endif %}
+                {# coupon #}
+                <h3 class="font-semibold text-lg !mb-0 text-start">{{ locals.coupon_discount }}</h3>
+                <div class="!mt-[1rem]" x-data="coupon()">
+                    <form class="grid grid-cols-4 w-full" >
+                        <input x-ref="couponCode" class="h-full p-1.5 send-coupon !rounded-none border border-[#dcdcdc] col-span-3 text-gray-700 text-sm" 
+                            type="text" name="coupon" placeholder="{{ locals.coupon_discount_enter }}" />
+                        
+                        <div class="flex items-center col-span-1 h-full" role="alert">
+                            {% if cart.coupon.message %}
+                            <button aria-label="coupon" type="button" class="h-full w-full bg-red-500 p-[5px] text-white text-center flex justify-center items-center gap-1" 
+                                @click="remove()" :disabled="removeLoading">
+                                <div class="w-5 h-5" x-show="removeLoading" x-cloak>
+                                    <svg aria-hidden="true" class="text-white animate-spin fill-black" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
+                                        <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
+                                    </svg>
+                                </div>
+                                <span class="flex justify-center items-center gap-2 text-sm !text-white">
+                                    {{ locals.remove }}
+                                    <i class="light-icon-trash !text-2xl !text-white"></i>
+                                </span>
+                            </button>
+                            {% else %}
+                            <button aria-label="coupon" type="button" class="h-full w-full bg-gray-900 p-[5px] text-white text-center flex justify-center items-center gap-1" 
+                                @click="send()" :disabled="addLoading">
+                                <div class="w-5 h-5" x-show="addLoading" x-cloak>
+                                    <svg aria-hidden="true" class="text-white animate-spin fill-black" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
+                                        <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
+                                    </svg>
+                                </div>
+                                <span class="flex justify-center items-center gap-2 text-sm" x-show="!addLoading" x-cloak>
+                                    {{ locals.apply }}
+                                    <i class="light-icon-discount !text-2xl !text-white"></i>
+                                </span>
+                            </button>
+                            {% endif %}
+                        </div>
+                    </form>
+                    <span class="text-black text-sm font-semibold">{{ cart.coupon.message }}</span>
+                
+                    <p id="coupon-message" class="text-sm mt-2"></p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg !mb-0 text-start">{{ locals.order_total }}</h3>
+
+                    <ul class="border-b-1 border-b-[#dcdcdc]">
+                    {% for cartTotal in cart.totals %}
+                        <li class="flex flex-row-reverse items-center justify-between py-3 border-b border-b-[#ececec] {{ cartTotal.code == 'total' ? 'cart__total-item--total' : 'cart__total-item'  }}">
+                            <p class="font-bold text-sm text-black !mb-0"> {{ cartTotal.value_string }} </p>
+                            <p class="text-sm text-black !mb-0"> {{ cartTotal.title }} </p>
+                        </li>
+                    {% endfor %}
+                    </ul>
+                    <div class="my-6 w-full">
+                        <a href="{% if customer %}/checkout/choose-address-and-shipping{% else %}/auth/login?redirect_to=/checkout/choose-address-and-shipping{% endif %}"
+                        class="w-full block !bg-black px-2 py-2.5 rounded-lg text-white hover:opacity-60 transition duration-300 ease-in-out text-center !no-underline">
+                            {{ locals.cart_proceed }}
+                        </a>
+                        <div class="py-2.5 grid grid-cols-2 justify-center gap-2">{{ template_for_cart_payments_widget }}</div>
+                    </div>
+                </div>
+
+                
+
+            </div>
+            <div class="lg:col-span-7 col-span-12 lg:pl-7 pt-2.5 pb-7 -order-1">
+                {% for product in cart.products %}
+                <div class="flex items-center justify-between border border-[#dcdcdc] rounded-lg !mb-[0.75rem] p-2.5 relative lg:gap-5 rtl:lg:flex-row-reverse ltr:lg:flex-row flex-col-reverse !gap-[.625rem]">
+
+                    <div class="flex items-center gap-2.5 flex-grow w-full justify-end rtl:flex-row-reverse">
+                        <button onclick="cartProductRemove(this)" style="outline:none !important" data-cart-product-id="{{ product.id }}" data-product-id="{{ product.product_id }}" data-template="template_for_cart_products_list" class="rtl:mr-auto ltr:ml-auto flex items-center justify-center mb-auto bg-[#f4f4f4] rounded-full p-1.5">
+                            <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5.96057 3.36421C6.2098 2.67157 6.88232 2.17676 7.67094 2.17676C8.45957 2.17676 9.13209 2.67157 9.38132 3.36421C9.49257 3.67338 9.83791 3.83543 10.1527 3.72615C10.4674 3.61687 10.6324 3.27765 10.5211 2.96848C10.1065 1.81622 8.98783 0.989258 7.67094 0.989258C6.35406 0.989258 5.23535 1.81622 4.82074 2.96848C4.70949 3.27765 4.87446 3.61687 5.18922 3.72615C5.50398 3.83543 5.84932 3.67338 5.96057 3.36421Z" fill="#828282"></path>
+                            <path d="M0.21582 4.74967C0.21582 4.42176 0.48645 4.15592 0.820288 4.15592H14.5216C14.8555 4.15592 15.1261 4.42176 15.1261 4.74967C15.1261 5.07759 14.8555 5.34342 14.5216 5.34342H0.820288C0.48645 5.34342 0.21582 5.07759 0.21582 4.74967Z" fill="#828282"></path>
+                            <path d="M2.1234 6.1364C2.4565 6.11459 2.74454 6.36215 2.76674 6.68934L3.13743 12.1511C3.20985 13.2182 3.26146 13.9606 3.37475 14.5192C3.48464 15.0611 3.63804 15.3479 3.8584 15.5504C4.07876 15.7529 4.38032 15.8842 4.93804 15.9559C5.51301 16.0297 6.27061 16.0309 7.35934 16.0309H7.98263C9.07135 16.0309 9.82896 16.0297 10.4039 15.9559C10.9617 15.8842 11.2632 15.7529 11.4836 15.5504C11.7039 15.3479 11.8573 15.0611 11.9672 14.5192C12.0805 13.9606 12.1321 13.2182 12.2045 12.1511L12.5752 6.68934C12.5974 6.36215 12.8855 6.11459 13.2186 6.1364C13.5517 6.15822 13.8037 6.44114 13.7815 6.76833L13.408 12.2718C13.3391 13.2873 13.2834 14.1076 13.1529 14.7513C13.0171 15.4205 12.7863 15.9794 12.3095 16.4176C11.8327 16.8558 11.2495 17.0448 10.5607 17.1333C9.8982 17.2185 9.06126 17.2184 8.02513 17.2184H7.31683C6.2807 17.2184 5.44376 17.2185 4.78124 17.1333C4.09242 17.0448 3.50928 16.8558 3.03248 16.4176C2.55568 15.9794 2.32483 15.4205 2.18911 14.7513C2.05857 14.1076 2.00291 13.2873 1.934 12.2718L1.56048 6.76833C1.53828 6.44114 1.79031 6.15822 2.1234 6.1364Z" fill="#828282"></path>
+                            </svg>
+                        </button>
+                        <div class="cart-product-col-details flex flex-col gap-2 items-start">
+                            <a class="hover:!text-black cart-product-image-link font-semibold text-black text-sm !no-underline text-start" href="{{ product.url }}">{{ product.name }}</a>
+                            <p class="cart-product-total-before-price text-black text-sm text-right !mb-0">{{ product.price_string }}</p>
+                            <div class="flex items-center gap-2 flex-grow w-full justify-between ltr:flex-row-reverse" id="{{ product.id }}">
+                        
+                                <div class="flex flex-col justify-center gap-[8px]">                                    
+                                    <div class="text-start cart-product-quantity-dropdown form-group !mb-0">
+                                        <select data-cart-product-id="{{ product.id }}"
+                                                data-product-id="{{ product.product_id }}"
+                                                data-template="template_for_cart_products_list" onchange="cartProductQuantityChanged(event)">
+
+                                            {% if product.original_product_quantity is null %}
+                                                {% set maxQuantity = 100 %}
+                                            {% else %}
+                                                {% set maxQuantity = product.original_product_quantity %}
+                                            {% endif %}
+
+                                            {% for n in rangeN(0, maxQuantity) %}
+                                                <option value="{{ n }}" {% if n == product.quantity %}selected{% endif %}>{{ n }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <p class="!mb-0 cart-product-total-before-price text-black text-sm font-bold"> {{ locals.order_total }} : {{ product.total_string }}</p>
+
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="cart-product-col-img flex justify-center items-center h-[8rem]">
+                            <a class="cart-product-image-link !no-underline h-full" href="/products/{{ product.url }}">
+                                {% if product.images %}
+                                    <img class="cart-product-image h-full object-contain" src="{{ product.images[0]['thumbs']['small'] }}" />
+                                {% else %}
+                                    <span class="cart-product-no-image"></span>
+                                {% endif %}
+                            </a>
+                        </div>
+                    </div>
+                    {% if product.error_message %}
+                        <div class=" bg-red-500 cart-product-error-messages text-sm text-white">
+                            <span class="message">{{ product.error_message | raw }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {# Gift Feature #}
+                {% if store.gift_order_settings.is_gift_order_enabled == '1' %}
+                <div class="card border-0 max-w-sm text-body">
+                    {{ template_for_cart_gifts_widget }}
+                </div>
+                {% endif %}
+                
+                {% if cart.gift_card_details | length > 0 %}
+                <div class="cart-gift-card py-4 px-2 rt:text-right">
+                    <p class="font-weight-bold mb-2">
+                        {{ locals.cart_send_as_gift_info }}
+                    </p>
+                    <p class="mb-2">
+                        <span>{{ locals.products_list_filter_price_from }}: {{cart.gift_card_details.sender_name}}</span>
+                        <span class="mx-2">{{ locals.products_list_filter_price_to }}: {{cart.gift_card_details.receiver_name}}</span>
+                    </p>
+                    {% if cart.gift_card_details.gift_message | length > 0 %}
+                        <p class="mb-0">
+                            <span>{{ locals.cart_gift_card_info_message }}: </span> {{ cart.gift_card_details.gift_message }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block footer_scripts %}
+
+    {{ cart_view_scripts|raw }}
+
+
+    <script>
+    function coupon() {
+        return {
+            addLoading: false,
+            removeLoading: false,
+            async send() {
+                if (this.addLoading) return;
+                this.addLoading = true;
+
+                await zid.store.cart.redeemCoupon(this.$refs.couponCode.value)
+                    .then((response) => {
+                        if (response.status === "success") {
+                            document.getElementById('coupon-message').innerText = '{{ locals.sent_successfully }}';
+                            document.getElementById('coupon-message').classList.add('text-green-500')
+                            window.location.reload();
+                        } else {
+                            document.getElementById('coupon-message').innerText = '{{ locals.error }}';
+                            document.getElementById('coupon-message').classList.add('text-red-500')
+                            this.addLoading = false;
+                        }
+                    })
+                },
+
+            async remove() {
+                if (this.removeLoading) return;
+                this.removeLoading = true;
+
+                await zid.store.cart.removeCoupon()
+                    .then((response) => {
+                        if (response.status === "success") {
+                            window.location.reload();
+                        } else {
+                            document.getElementById('coupon-message').innerText = '{{ locals.error }}';
+                            document.getElementById('coupon-message').classList.add('text-red-500')
+                            this.removeLoading = false;
+                        }
+                    })
+            }
+        };
+    }
+
+    function cartProductsHtmlChanged(html, cart) {
+        window.location.reload();
+        return;
+        console.log('cartProductsHtmlChanged', html, cart)
+        {# setCartBadge(cart.products_count) #}
+        
+        if (cart.products_count <= 0){
+            document.querySelector('.cart__empty').classList.remove('hidden')
+            document.querySelector('.cart__empty').classList.add('flex', 'flex-col', 'justify-center', 'items-center')
+            document.querySelector('.cart.cart_page').classList.remove('flex')
+            document.querySelector('.cart.cart_page').classList.add('hidden')
+            updateCartProducts(cart, false);
+            return;
+        } else {
+            document.querySelector('.cart__empty').style.display = 'none'
+            document.querySelector('.cart.cart_page').style.display = 'flex'
+        }
+
+
+        document.querySelector('.template_for_cart_products_list').innerHTML = html;
+        document.querySelectorAll('.icon-delete').forEach(function(elm) {
+            elm.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="#EC5550" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.16998 14.83L14.83 9.17004" stroke="#EC5550" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.83 14.83L9.16998 9.17004" stroke="#EC5550" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        })
+
+        if (cart &&  cart.totals) {
+            let strCartTotals = '';
+            for (let i = 0; i < cart.totals.length; i++) {
+                let cartTotal = cart.totals[i];
+
+                let totalClass = 'cart__total-item';
+                if (cartTotal.code === 'total') {
+                    totalClass = 'cart__total-item--total';
+                }
+                if(i === cart.totals.length - 1) {
+                    strCartTotals += `
+                    <li class="${totalClass}">
+                    <p>${cartTotal.title }</p>
+                    <p>${cartTotal.value_string }</p>
+                    </li>`
+                } else {
+                strCartTotals += `
+                    <li class="${totalClass} cart__total-item">
+                    <p>${cartTotal.title }</p>
+                    <p>${cartTotal.value_string }</p>
+                    </li>`
+
+                }
+            }
+            document.querySelector('.cart_page .cart__total-list').innerHTML = strCartTotals;
+        }
+    }
+    </script>
+{% endblock %}
+{% block footer %} {{ include('footer.twig') }} {% endblock %}

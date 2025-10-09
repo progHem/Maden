@@ -1,0 +1,95 @@
+<section class="brands-slider py-8">
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between mb-6">
+      {% include 'heading.twig' with {'title': settings.title, 'subtitle': settings.subtitle, 'subclass': 'text-xs', 'tclass':'text-primary'} %}
+      <div class="flex gap-2">
+        <button class="swiper-button-next-{{ sectionId }} transition-opacity" aria-label="Next">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" fill="white"/>
+            <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" stroke="#F2F2F2" stroke-width="0.5"/>
+            <path d="M8.25 16.5L13.75 11L8.25 5.5" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="swiper-button-prev-{{ sectionId }} transition-opacity" aria-label="Previous">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" class="rotate-180">
+            <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" fill="white"/>
+            <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" stroke="#F2F2F2" stroke-width="0.5"/>
+            <path d="M8.25 16.5L13.75 11L8.25 5.5" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <custom-slider 
+      data-type="brands"
+      section-id="{{ sectionId }}"
+      config='{"slidesPerView": 3, "spaceBetween": 10, "autoplay": true, "speed": 600, "breakpoints": {"768": {"slidesPerView": 6, "spaceBetween": 16}}}'
+      navigation>
+      
+      {% for brand in settings.brands %}
+        <div class="block group">
+          {% if brand.image %}
+            <div class="relative overflow-hidden aspect-square rounded-full flex items-center justify-center p-4">
+              <img 
+                class="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300" 
+                src="{{ imageUrl(brand.image, { w: 300, q: 85, f:'auto' }) }}"
+                loading="lazy"
+                alt="Brand logo"
+              >
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+      
+    </custom-slider>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": {
+    "ar": "العلامات التجارية",
+    "en": "Brands Slider"
+  },
+  "icon": "fal fa-award",
+  "display": true,
+  "settings": {
+    "title": {
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      }
+    },
+    "subtitle": {
+      "type": "text",
+      "label": {
+        "ar": "النص الفرعي",
+        "en": "Subtitle"
+      }
+    },
+    "brands": {
+      "type": "list",
+      "noLabel": true,
+      "maxItems": 12,
+      "settings_label": {
+        "ar": "العلامة التجارية",
+        "en": "Brand"
+      },
+      "settings": {
+        "image": {
+          "type": "image",
+          "label": {
+            "ar": "الصورة",
+            "en": "Image"
+          },
+          "info": {
+            "ar": "ارفع صورة بحجم 300 * 300",
+            "en": "Upload image (recommended: 300x300)"
+          }
+        }
+      }
+    }
+  }
+}
+{% endschema %}

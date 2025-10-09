@@ -1,0 +1,17 @@
+<div x-data="{ expanded: false }" class="pb-3">
+    <button @click="expanded = !expanded" 
+            class="flex items-center justify-between w-full transition duration-300 px-2.5 py-3" 
+            :class="expanded ? 'bg-custom-100 text-white rounded-2xl' : 'border-b border-b-black/20'">
+        <span class="text-lg font-semibold">{{ title }}</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none" 
+             class="transition-transform duration-300" 
+             :class="expanded ? 'rotate-180' : ''">
+            <path d="M6 9.5L12 15.5L18 9.5" :stroke="expanded ? 'white' : 'black'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>                          
+    </button>
+    <div x-show="expanded" x-collapse.duration.500ms x-cloak>
+        <div class="text-sm prose max-w-none py-2.5 font-light {{ contentClass }}">
+            {{ content|raw }}
+        </div>
+    </div>
+</div>

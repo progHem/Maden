@@ -1,0 +1,127 @@
+<section section-id="{{ sectionId }}" class="main-slider">
+  <div class="relative">    
+    <custom-slider data-type="hero"
+      config='{"loop": true, "autoplay": {"delay": 5000, "disableOnInteraction": false, "pauseOnMouseEnter": true}}' 
+      pagination 
+      section-id="{{ sectionId }}">
+      {% for key, slide in settings.slider %}
+        <div>
+          <div class="relative w-full h-full">
+              {% if slide.image or slide.mobile_image %}
+                  <picture>
+                      {# Mobile image source #}
+                      {% if slide.mobile_image %}
+                          <source media="(max-width: 767px)"
+                              srcset="
+                                  {{ imageUrl(slide.mobile_image,{ w: 480, q: 85, f:'auto' }) }} 480w,
+                                  {{ imageUrl(slide.mobile_image,{ w: 640, q: 85, f:'auto' }) }} 640w,
+                                  {{ imageUrl(slide.mobile_image,{ w: 768, q: 85, f:'auto' }) }} 768w
+                              "
+                              sizes="100vw">
+                      {% endif %}
+                      
+                      {# Desktop image source #}
+                      {% if slide.image %}
+                          <source media="(min-width: 768px)"
+                              srcset="
+                                  {{ imageUrl(slide.image,{ w: 1024, q: 85, f:'auto' }) }} 1024w,
+                                  {{ imageUrl(slide.image,{ w: 1440, q: 85, f:'auto' }) }} 1440w,
+                                  {{ imageUrl(slide.image,{ w: 1920, q: 85, f:'auto' }) }} 1920w
+                              "
+                              sizes="100vw">
+                      {% endif %}
+                      
+                      {# Fallback image #}
+                      <img class="block w-full h-full object-cover slider-image-{{ key }}" 
+                          src="{{ imageUrl(slide.image ?: slide.mobile_image,{ w: 1920, q: 85, f:'auto' }) }}"
+                          {% if key == 0 %}loading="eager"{% else %}loading="lazy"{% endif %}
+                          alt="{{ slide.title }}"
+                      >
+                  </picture>
+              {% endif %}
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center text-white max-w-80 mx-auto lg:max-w-full px-2">
+                  {% include 'heading.twig' with {'title': slide.title, 'subtitle': slide.des, 'tclass': 'lg:text-5xl text-white', 'subclass': 'lg:text-2xl text-xs font-light text-white'} %}
+                  {% if slide.url %}
+                      {% include 'link.twig' with {'url': slide.url, 'title': slide.urlTitle } %}
+                  {% endif %}
+              </div>
+          </div>
+        </div>
+      {% endfor %}
+    </custom-slider>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": {
+    "ar": "شرائح الصور",
+    "en": "Slider"
+  },
+  "icon": "fal fa-presentation",
+  "display": true,
+  "settings": {
+    "slider": {
+      "type": "list",
+      "noLabel": true,
+      "maxItems": 4,
+      "settings_label":{
+        "ar": "الصورة",
+        "en": "Picture"
+      },
+      "settings": {
+        "title": {
+          "type": "text",
+          "label": {
+            "ar": "العنوان",
+            "en": "title"
+          }
+        },
+        "des": {
+          "type": "text",
+          "label": {
+            "ar": "النص",
+            "en": "text"
+          }
+        },
+        "image": {
+          "type": "image",
+          "label": {
+            "ar": "الصورة",
+            "en": "Image"
+          },
+          "info": {
+            "ar": "ارفع صورة بحجم 1400 * 600",
+            "en": "Upload desktop image (recommended: 1920x800)"
+          }
+        },
+        "mobile_image": {
+          "type": "image",
+          "label": {
+            "ar": "صورة الموبايل",
+            "en": "Mobile Image"
+          },
+          "info": {
+            "ar": "ارفع صورة بحجم 768 * 600 للموبايل",
+            "en": "Upload mobile image (recommended: 768x600)"
+          }
+        },
+        "urlTitle": {
+          "type": "text",
+          "label": {
+            "ar": "نص الرابط",
+            "en": "link text"
+          }
+        },
+        "url": {
+          "type": "url",
+          "label": {
+            "ar": "الرابط",
+            "en": "Link"
+          }
+        }
+      }
+    }
+  }
+}
+{% endschema %}

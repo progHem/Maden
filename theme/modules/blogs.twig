@@ -1,0 +1,86 @@
+<section section-id="{{ sectionId }}" class="blogs py-8">
+  <div class="container mx-auto px-4">
+    {% include 'heading.twig' with {'title': settings.title, 'subtitle': settings.subtitle, 'class':'text-center mb-6'} %}
+    
+    <custom-slider 
+      data-type="blogs"
+      section-id="{{ sectionId }}"
+      config='{"slidesPerView": 1.6, "spaceBetween": 16, "breakpoints": {"768": {"slidesPerView": 2, "spaceBetween": 20}, "1024": {"slidesPerView": 3, "spaceBetween": 24}}}'>
+      
+      {% for blog in settings.blogs %}
+        <article class="text-center h-full flex flex-col gap-2 overflow-hidden">
+          {% include 'heading.twig' with {
+            'title': blog.title, 
+            'subtitle': blog.description, 
+            'tclass': '!text-base !font-normal line-clamp-3',
+            'subclass': '!text-xs text-custom-200 font-light line-clamp-4 mb-4'
+          } %}
+
+          <a href="{{ blog.url }}" class="text-sm font-light mt-auto underline">
+            {{ locals.read_more }}
+          </a>
+        </article>
+      {% endfor %}
+      
+    </custom-slider>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": {
+    "ar": "المدونات",
+    "en": "Blogs"
+  },
+  "icon": "fal fa-blog",
+  "display": true,
+  "settings": {
+    "title": {
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      }
+    },
+    "subtitle": {
+      "type": "text",
+      "label": {
+        "ar": "النص الفرعي",
+        "en": "Subtitle"
+      }
+    },
+    "blogs": {
+      "type": "list",
+      "noLabel": true,
+      "maxItems": 9,
+      "settings_label": {
+        "ar": "المقالة",
+        "en": "Blog Post"
+      },
+      "settings": {
+        "title": {
+          "type": "text",
+          "label": {
+            "ar": "عنوان المقالة",
+            "en": "Post Title"
+          }
+        },
+        "description": {
+          "type": "textarea",
+          "label": {
+            "ar": "وصف المقالة",
+            "en": "Post Description"
+          }
+        },
+        "url": {
+          "type": "url",
+          "label": {
+            "ar": "الرابط",
+            "en": "Link"
+          }
+        }
+      }
+    }
+  }
+}
+{% endschema %}

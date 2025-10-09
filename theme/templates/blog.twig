@@ -1,0 +1,25 @@
+{% extends "layout.twig" %}
+
+{% block title %}{{ blog.title }}{% endblock %}
+
+{% block header %} {{ include('header.twig') }} {% endblock %}
+
+{% block main_content %}
+    <ul class="flex gap-2 p-4 text-sm lg:text-base">
+        <li><a href="/">{{ locals.home }}</a></li>/
+        <li><a class="font-semibold">{{ blog.title }}</a></li>
+    </ul>
+    <section class="px-4 py-6">
+
+        <div class="container mx-auto">
+                {% include 'heading.twig' with {'title' : blog.title} %}
+
+                <div class="text-black lg:text-base text-sm mt-4">
+                    {{ blog.content | raw }}
+                </div>
+        </div>
+    </section>
+
+{% endblock %}
+
+{% block footer %} {{ include('footer.twig') }} {% endblock %}

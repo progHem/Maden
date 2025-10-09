@@ -1,0 +1,29 @@
+{% extends "layout.twig" %}
+
+{% block title %} {{ locals.product.categories }} {% endblock %}
+
+{% block header %} {{ include('header.twig') }} {% endblock %}
+
+{% block main_content %}
+    <ul class="flex gap-2 p-4 text-sm lg:text-base">
+        <li><a href="/">{{ locals.home }}</a></li>/
+        <li><a class="font-semibold">{{ locals.product.categories }}</a></li>
+    </ul>
+    <section class="lg:px-0 px-4">
+        <div class="container mx-auto">
+        
+            {% include 'heading.twig' with {'title' : locals.product.categories } %}
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4">
+            {% for key, category in categories %}
+                <a href="/categories/{{ category.id }}/{{ category.slug }}">
+                    <img class="object-contain rounded-lg aspect-square mx-auto" 
+                        src="{{ imageUrl(category.image) }}"  alt="">
+                </a>
+            {% endfor %}
+            </div>
+        </div>
+       
+    </section>
+{% endblock %}
+
+{% block footer %} {{ include('footer.twig') }} {% endblock %}

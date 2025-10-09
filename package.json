@@ -1,0 +1,26 @@
+{
+    "name": "zid-base-theme",
+    "private": true,
+    "version": "1.0.3",
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "watch": "vite build --watch",
+        "publish": "vite build && zid-theme build --name ../output --path theme"
+    },
+    "devDependencies": {
+        "autoprefixer": "^10.4.21",
+        "postcss": "^8.5.6",
+        "postcss-import": "^16.1.1",
+        "postcss-load-config": "^4.0.1",
+        "tailwindcss": "^3.4.18",
+        "vite": "^4.4.6",
+        "zid-theme": "^1.1.6"
+    },
+    "dependencies": {
+        "@alpinejs/collapse": "^3.15.0",
+        "alpinejs": "^3.15.0",
+        "photoswipe": "^5.4.4",
+        "swiper": "^11.2.10"
+    }
+}

@@ -1,0 +1,90 @@
+<section section-id="{{ sectionId }}" class="gallery py-8">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-2 lg:grid-cols-3 lg:grid-rows-[repeat(2,350px)] gap-4 lg:gap-6">
+  {% for key, item in settings.images %}
+    {% if key < 4 %}
+      <a 
+        href="{{ item.url }}" 
+        class="group relative overflow-hidden rounded-lg bg-gray-100
+          {% if key == 0 %}col-span-2 lg:col-span-1 lg:row-span-2 lg:col-start-1{% endif %}
+          {% if key == 1 %}col-span-1 lg:col-start-2 lg:row-start-1{% endif %}
+          {% if key == 2 %}col-span-1 lg:col-start-2 lg:row-start-2{% endif %}
+          {% if key == 3 %}col-span-2 lg:col-span-1 lg:row-span-2 lg:col-start-3 lg:row-start-1{% endif %}
+        ">
+        {% if item.image %}
+          <div class="relative w-full h-full min-h-[250px] lg:min-h-full">
+            <img 
+              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" 
+              src="{{ imageUrl(item.image, { w: key == 0 or key == 3 ? 800 : 400, q: 85, f:'auto' }) }}"
+              {% if key < 2 %}loading="eager"{% else %}loading="lazy"{% endif %}
+              alt="{{ item.title }}">
+          </div>
+        {% endif %}
+        
+        {% if item.title %}
+          <div class="absolute inset-0 bg-black/50 flex flex-col gap-2 items-center justify-center p-4 lg:p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <p class="text-white text-lg font-normal">{{ locals.show_on }}</p>
+            <div class="bg-white w-14 h-14 flex items-center justify-center rounded-full mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 31 30" fill="none">
+                <path d="M26.75 26.25L21.375 20.875M24.25 13.75C24.25 19.2728 19.7728 23.75 14.25 23.75C8.72715 23.75 4.25 19.2728 4.25 13.75C4.25 8.22715 8.72715 3.75 14.25 3.75C19.7728 3.75 24.25 8.22715 24.25 13.75Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="text-white text-xl font-semibold">{{ item.title }}</h3>
+            <p class="mt-2 text-center px-8 py-1.5 text-lg rounded-2xl bg-primary text-white">{{ locals.shopping }}</p>
+          </div>
+        {% endif %}
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": {
+    "ar": "معرض الصور",
+    "en": "Gallery"
+  },
+  "icon": "fal fa-images",
+  "display": true,
+  "settings": {
+    "images": {
+      "type": "list",
+      "noLabel": true,
+      "maxItems": 4,
+      "settings_label": {
+        "ar": "الصورة",
+        "en": "Image"
+      },
+      "settings": {
+        "image": {
+          "type": "image",
+          "label": {
+            "ar": "الصورة",
+            "en": "Image"
+          },
+          "info": {
+            "ar": "ارفع صورة بحجم 800 * 600",
+            "en": "Upload image (recommended: 800x600)"
+          }
+        },
+        "title": {
+          "type": "text",
+          "label": {
+            "ar": "العنوان",
+            "en": "Title"
+          }
+        },
+        "url": {
+          "type": "url",
+          "label": {
+            "ar": "الرابط",
+            "en": "Link"
+          }
+        }
+      }
+    }
+  }
+}
+{% endschema %}

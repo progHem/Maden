@@ -1,0 +1,29 @@
+{% extends "layout.twig" %}
+
+{% block title %} {{ category.name }} {% endblock %}
+
+{% block header %} {{ include('header.twig') }} {% endblock %}
+
+{% block main_content %}
+    <ul class="flex gap-2 p-4 text-sm lg:text-base">
+        <li><a href="/">{{ locals.home }}</a></li>/
+        <li><a href="/categories">{{ locals.categories }}</a></li>/
+        <li><a class="font-semibold">{{ category.name }}</a></li>
+    </ul>
+
+    <section>
+        <div class="max-w-6xl mx-auto">
+            <div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 px-4">
+                    {% for product in products.data %}
+                        {% include 'product-card.twig' with {'product' : product, 'index': key, 'uid': 'category001'} %}
+                    {% endfor %}
+                </div>
+                {% include 'pagination.twig' with { 'totalPages' : products.last_page , 'currentPage' : products.current_page } %}
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block footer_scripts %}{% endblock %}
+{% block footer %} {{ include('footer.twig') }} {% endblock %}

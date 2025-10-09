@@ -1,0 +1,90 @@
+<section section-id="{{ sectionId }}" class="special-category py-8">
+  <div class="container mx-auto px-4">    
+    <div class="flex items-stretch mt-8 rounded-2xl overflow-hidden ltr:flex-row-reverse lg:max-h-80">
+        <div class="text-center w-3/5 p-4 md:p-8" style="background-color: {{ settings.details_background ? settings.details_background : '#F9ECED' }};">
+            <div class="max-w-lg mx-auto flex items-center flex-col gap-2.5">
+            {% if settings.small_title %}
+              <p class="text-xxs lg:text-sm text-custom-300">{{ settings.small_title }}</p>
+            {% endif %}
+            {% include 'heading.twig' with {'title': settings.title, 'subtitle': settings.subtitle, 'subclass': 'text-xs text-custom-200 lg:!text2xl', 'tclass':'text-sm'} %}
+            {% include 'link.twig' with {'url': settings.url, 'title': locals.products_more } %}
+            </div>
+        </div>
+        
+        <div class="w-2/5">
+            <img 
+            class="w-full h-full object-cover object-top" 
+            src="{{ imageUrl(settings.image) }}"
+            loading="lazy"
+            alt="{{ settings.title }}">
+        </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": {
+    "ar": "تصنيف مميز",
+    "en": "Special Category"
+  },
+  "icon": "fal fa-badge-check",
+  "display": true,
+  "settings": {
+    "title": {
+      "type": "text",
+      "label": {
+        "ar": "العنوان الرئيسي",
+        "en": "Main Title"
+      }
+    },
+    "subtitle": {
+      "type": "textarea",
+      "label": {
+        "ar": "النص الفرعي",
+        "en": "Subtitle"
+      }
+    },
+    "small_title": {
+      "type": "text",
+      "label": {
+        "ar": "العنوان الفرعي",
+        "en": "Small Title"
+      },
+      "info": {
+        "ar": "هذا النص سيظهر قبل العنوان الرئيسي",
+        "en": "This text will appear before the main title"
+      }
+    },
+    "url": {
+      "type": "url",
+      "label": {
+        "ar": "رابط الزر",
+        "en": "Button Link"
+      }
+    },
+    "image": {
+        "type": "image",
+        "label": {
+        "ar": "الصورة",
+        "en": "Image"
+        },
+        "info": {
+        "ar": "ارفع صورة بحجم 800 * 600",
+        "en": "Upload image (recommended: 800x600)"
+        }
+    },
+    "details_background": {
+      "type": "color",
+      "label": {
+        "ar": "لون خلفية قسم التفاصيل",
+        "en": "Details Section Background Color"
+      },
+      "info": {
+        "ar": "اختر لون خلفية لقسم التفاصيل",
+        "en": "Choose background color for details section"
+      }
+    }
+  }
+}
+{% endschema %}

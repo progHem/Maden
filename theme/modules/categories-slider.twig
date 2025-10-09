@@ -1,0 +1,131 @@
+<section class="categories-slider py-8">
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between mb-6">
+      {% include 'heading.twig' with {'title': settings.title, 'subtitle': settings.subtitle, 'subclass': 'text-xs', 'tclass':'text-primary'} %}
+      <div class="flex gap-2">
+        <button class="swiper-button-next-{{ sectionId }} transition-opacity" aria-label="Next">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" fill="white"/>
+            <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" stroke="#F2F2F2" stroke-width="0.5"/>
+            <path d="M8.25 16.5L13.75 11L8.25 5.5" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="swiper-button-prev-{{ sectionId }} transition-opacity" aria-label="Previous">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" class="rotate-180">
+            <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" fill="white"/>
+            <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" stroke="#F2F2F2" stroke-width="0.5"/>
+            <path d="M8.25 16.5L13.75 11L8.25 5.5" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <custom-slider 
+      config='{"slidesPerView": {{ settings.count ?: 3.2 }}, "spaceBetween": 10, "breakpoints": {"768": {"slidesPerView": 4, "spaceBetween": 16}}}' 
+      navigation 
+      section-id="{{ sectionId }}">
+      {% for category in settings.categories %}
+        <div class="swiper-slide">
+          <a href="{{ category.url }}" class="block group">
+            {% if category.image %}
+              <div class="relative overflow-hidden rounded-lg mb-3 aspect-square">
+                <img 
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 {{ settings.round ? 'rounded-2xl' : '' }}" 
+                  src="{{ imageUrl(category.image, { w: 300, q: 85, f:'auto' }) }}"
+                  loading="lazy"
+                  alt="{{ category.name }}"
+                >
+              </div>
+            {% endif %}
+            <h3 class="text-center text-sm font-medium">{{ category.name }}</h3>
+          </a>
+        </div>
+      {% endfor %}
+    </custom-slider>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": {
+    "ar": "التصنيفات",
+    "en": "Categories Slider"
+  },
+  "icon": "fal fa-th-large",
+  "display": true,
+  "settings": {
+    "title": {
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      }
+    },
+    "subtitle": {
+      "type": "text",
+      "label": {
+        "ar": "النص الفرعي",
+        "en": "Subtitle"
+      }
+    },
+    "count": {
+        "type": "range",
+        "label": {
+            "ar": "عدد العناصر التي يتم عرضها في شاشة الموبايل",
+            "en": "Number of items displayed on mobile screen"
+        },
+        "minimum": 2,
+        "maximum": 4,
+        "step": 0.1
+    },
+    "round": {
+      "type": "checkbox",
+      "label": {
+        "ar": "جعل الصور دائرية",
+        "en": "Make images round"
+      },
+      "noLabel": true,
+      "option": {
+        "ar": "جعل الصور دائرية",
+        "en": "Make images round"
+        }
+    },
+    "categories": {
+      "type": "list",
+      "noLabel": true,
+      "maxItems": 12,
+      "settings_label": {
+        "ar": "الفئة",
+        "en": "Category"
+      },
+      "settings": {
+        "name": {
+          "type": "text",
+          "label": {
+            "ar": "اسم الفئة",
+            "en": "Category Name"
+          }
+        },
+        "image": {
+          "type": "image",
+          "label": {
+            "ar": "الصورة",
+            "en": "Image"
+          },
+          "info": {
+            "ar": "ارفع صورة بحجم 300 * 300",
+            "en": "Upload image (recommended: 300x300)"
+          }
+        },
+        "url": {
+          "type": "url",
+          "label": {
+            "ar": "الرابط",
+            "en": "Link"
+          }
+        }
+      }
+    }
+  }
+}
+{% endschema %}

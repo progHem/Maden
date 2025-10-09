@@ -1,0 +1,47 @@
+<div>
+{% if product.has_variants %}
+    <input id="product-parent-id" type="hidden" value="{{ product.id }}">
+    <div id="product-variants-options" class="flex flex-col">
+        {% for index, option in product.options %}
+            {% set type = "other" %}
+            {% if 'COLOR' in (option.name | upper) or 'لون' in option.name or 'اللون' in option.name %}
+                {% set type = "color" %}
+            {% endif %}
+
+            {# Define and split size order string #}
+            
+            <div class="form-group w-full {% if type == 'color' %} order-10 {% endif %}">
+                <div class="w-full text-start lg:text-center mb-4">
+                    <label class="text-start pb-2 text-sm block">{{ option.name }}</label>
+                    <ul name="{{ option.name }}" index="{{ index }}" class="w-full flex flex-wrap items-center gap-2.5">
+                        {% for index, choice in option.choices %}
+                            {% if type == 'color' %}
+                                {% set bg = "#010101" %}
+                                {% set attrid = "" %}
+                                {% for attr in product.attributes %}
+                                    {% if 'COLOR' in (attr.name | upper) or 'لون' in attr.name or 'اللون' in attr.name %}
+                                        {% if choice | upper == attr.value | upper %}
+                                            {% set bg = attr.type_value %}
+                                            {% set attrid = attr.id %}
+                                        {% endif %}
+                                    {% endif %}
+                                {% endfor %}
+                                <li value="{{ choice }}" id="color-{{ attrid }}" class="border choice cursor-pointer rounded-full color-choice w-7 h-7 transition duration-300"
+                                    onclick="productOptionListItemClicked(event)">
+                                    <div class="color rounded-full h-full w-full pointer-events-none" style="background-color: {{ bg }}"></div>
+                                </li>
+                            {% else %}
+                                <li value="{{ choice }}"
+                                    class="px-4 py-1.5 choice cursor-pointer border font-normal text-black border-[#D9D9D9] transition duration-300 flex items-center justify-center opacity-60"
+                                    onclick="productOptionListItemClicked(event)">
+                                    <span class="pointer-events-none text-sm">{{ choice }}</span>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+</div>

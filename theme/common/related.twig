@@ -1,0 +1,83 @@
+<section class="py-8">
+    <div class="flex items-center justify-between mb-6">
+        {% include 'heading.twig' with {'title': locals.similar_products_title} %}
+        <div class="flex gap-2">
+            <button class="swiper-button-next-related transition-opacity" aria-label="Next">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" fill="white"/>
+                    <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" stroke="#F2F2F2" stroke-width="0.5"/>
+                    <path d="M8.25 16.5L13.75 11L8.25 5.5" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button class="swiper-button-prev-related transition-opacity" aria-label="Previous">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" class="rotate-180">
+                    <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" fill="white"/>
+                    <rect x="0.25" y="0.25" width="21.5" height="21.5" rx="10.75" stroke="#F2F2F2" stroke-width="0.5"/>
+                    <path d="M8.25 16.5L13.75 11L8.25 5.5" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+    
+    <div class="swiper" id="swiper-related">
+        <div class="swiper-wrapper">
+            {% for product in product.related_products %}
+                <div class="swiper-slide">
+                    {% include 'product-card.twig' with {'product': product, 'index': loop.index0, 'uid': 'related001'} %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const swiperEl = document.querySelector('#swiper-related');
+    if (!swiperEl || typeof Swiper === 'undefined') return;
+    
+    const prevBtn = document.querySelector('.swiper-button-prev-related');
+    const nextBtn = document.querySelector('.swiper-button-next-related');
+    
+    const swiper = new Swiper(swiperEl, {
+        slidesPerView: 2,
+        spaceBetween: 10,
+        speed: 600,
+        navigation: {
+            nextEl: '.swiper-button-next-related',
+            prevEl: '.swiper-button-prev-related',
+        },
+        breakpoints: {
+            768: {
+                slidesPerView: 4,
+                spaceBetween: 16
+            }
+        },
+        on: {
+            init: function() {
+                updateNavigationState(this);
+            },
+            slideChange: function() {
+                updateNavigationState(this);
+            }
+        }
+    });
+    
+    function updateNavigationState(swiper) {
+        if (swiper.isBeginning) {
+            prevBtn.style.opacity = '0.2';
+            prevBtn.style.pointerEvents = 'none';
+        } else {
+            prevBtn.style.opacity = '1';
+            prevBtn.style.pointerEvents = 'auto';
+        }
+        
+        if (swiper.isEnd) {
+            nextBtn.style.opacity = '0.2';
+            nextBtn.style.pointerEvents = 'none';
+        } else {
+            nextBtn.style.opacity = '1';
+            nextBtn.style.pointerEvents = 'auto';
+        }
+    }
+});
+</script>

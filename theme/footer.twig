@@ -1,0 +1,538 @@
+<footer>
+    <div class="container px-4 py-8">
+        {# Footer Images Section #}
+        {% if settings.images_items %}
+            <div class="my-8">
+                <div class="grid lg:grid-cols-4 grid-cols-3 gap-3 pb-4">
+                    {% for item in settings.images_items %}
+                        <div class="flex-shrink-0  {{ loop.index == 4 ? 'lg:block hidden' : '' }}">
+                            <div class="relative w-full h-full overflow-hidden rounded-lg bg-custom-400/50">
+                                <img 
+                                    src="{{ imageUrl(item.image, { w: 200, h: 200, fit: 'cover', q: 85 }) }}" 
+                                    alt="Footer Image {{ loop.index }}" 
+                                    class="w-full h-full object-cover"
+                                    loading="lazy"
+                                    width="200"
+                                    height="200"
+                                >
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="gap-4 grid grid-cols-1 lg:grid-cols-3 lg:gap-10">
+            <div class="flex flex-col max-w-max mb-4">
+                <h3>سجل دخولك الي موقعنا...</h3>
+                <p class="text-base font-semibold text-custom-500 mb-4"> لتبقى على اطلاع على جميع عروضنا باستمرار</p>
+            
+                <form class="flex gap-2 p-2 bg-custom-400 rounded-full">
+                    <input type="email" 
+                            name="email"
+                            required
+                            placeholder="ادخل ايميلك" 
+                            class="flex-1 text-sm focus:outline-none focus:ring-2 focus:ring-white/30 bg-transparent">
+                    <button type="submit" 
+                            class="bg-primary w-10 h-10 flex justify-center items-center rounded-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="10" height="18" viewBox="0 0 10 18" fill="none">
+                            <path d="M0.577013 9.49801L8.41026 17.3866C8.54096 17.5183 8.71461 17.5918 8.89518 17.5918C9.07576 17.5918 9.2494 17.5183 9.3801 17.3866L9.38854 17.3777C9.45212 17.3139 9.50275 17.237 9.53734 17.1519C9.57194 17.0667 9.58978 16.975 9.58978 16.8823C9.58978 16.7896 9.57194 16.6979 9.53734 16.6127C9.50275 16.5275 9.45212 16.4507 9.38854 16.3868L2.0121 8.95873L9.38854 1.53362C9.45212 1.46978 9.50274 1.39293 9.53734 1.30775C9.57194 1.22258 9.58978 1.13086 9.58978 1.03816C9.58978 0.945472 9.57194 0.853748 9.53734 0.768573C9.50274 0.683399 9.45212 0.606554 9.38854 0.542711L9.3801 0.533796C9.2494 0.402105 9.07576 0.32864 8.89518 0.32864C8.71461 0.32864 8.54096 0.402105 8.41026 0.533796L0.577013 8.42242C0.508123 8.4918 0.453278 8.57524 0.415805 8.66768C0.378331 8.76012 0.359008 8.85965 0.359008 8.96022C0.359008 9.06079 0.378331 9.16031 0.415805 9.25276C0.453279 9.3452 0.508123 9.42864 0.577013 9.49801Z" fill="white"/>
+                            </svg>
+                    </button>
+                </form>
+            </div>
+            <div class="col-span-2 lg:grid grid-cols-3 space-y-3 lg:space-y-0">
+                {# Pages Section #}
+                {% if not (settings.pages_hide) %}
+                    <div class="footer-pages">
+                        <div x-data="{ expanded: false }" class="lg:hidden">
+                            <button @click="expanded = !expanded" 
+                                    class="flex items-center justify-between w-full text-right"
+                                    :aria-expanded="expanded"
+                                    aria-controls="footer-pages">
+                                <h3 class="font-semi-bold text-base mb-2">{{ settings.pages_title }}</h3>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
+                                <path d="M6 9.5L12 15.5L18 9.5" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>                        
+                            </button>
+                            <div x-show="expanded" x-cloak x-collapse.duration.300ms id="footer-pages">
+                                <ul class="flex flex-col gap-2 mt-2">
+                                    {% for link in settings.pages_links %}
+                                        <li>
+                                            <a href="{{ link.url }}" class="{{ index == 0 ? 'text-primary' : '' }} text-custom-200 hover:text-primary transition-colors text-sm">{{ link.title }}</a>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        {# Desktop: Static #}
+                        <div class="hidden lg:block">
+                            <h3 class="font-semi-bold text-lg mb-4 text-right">{{ settings.pages_title }}</h3>
+                            <ul class="flex flex-col gap-2">
+                                {% for index, link in settings.pages_links %}
+                                    <li>
+                                        <a href="{{ link.url }}" class="{{ index == 0 ? 'text-primary' : '' }} text-custom-200 hover:text-primary transition-colors text-sm">{{ link.title }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if not (settings.products_hide) %}
+                    <div class="footer-products">
+                        <div x-data="{ expanded: false }" class="lg:hidden">
+                            <button @click="expanded = !expanded" 
+                                    class="flex items-center justify-between w-full text-right"
+                                    :aria-expanded="expanded"
+                                    aria-controls="footer-pages">
+                                <h3 class="font-semi-bold text-base mb-2">{{ settings.products_title }}</h3>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
+                                <path d="M6 9.5L12 15.5L18 9.5" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>                        
+                            </button>
+                            <div x-show="expanded" x-cloak x-collapse.duration.300ms id="footer-pages">
+                                <ul class="flex flex-col gap-2 mt-2">
+                                    {% for link in settings.products_links %}
+                                        <li>
+                                            <a href="{{ link.url }}" class="{{ index == 0 ? 'text-primary' : '' }} text-custom-200 hover:text-primary transition-colors text-sm">{{ link.title }}</a>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        {# Desktop: Static #}
+                        <div class="hidden lg:block">
+                            <h3 class="font-semi-bold text-lg mb-4 text-right">{{ settings.products_title }}</h3>
+                            <ul class="flex flex-col gap-2">
+                                {% for index, link in settings.products_links %}
+                                    <li>
+                                        <a href="{{ link.url }}" class="{{ index == 0 ? 'text-primary' : '' }} text-custom-200 hover:text-primary transition-colors text-sm">{{ link.title }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                {% endif %}
+                
+                {% if not (settings.support_hide) %}
+                    <div class="footer-support">
+                        <div x-data="{ expanded: false }" class="lg:hidden">
+                            <button @click="expanded = !expanded" 
+                                    class="flex items-center justify-between w-full text-right"
+                                    :aria-expanded="expanded"
+                                    aria-controls="footer-pages">
+                                <h3 class="font-semi-bold text-base mb-2">{{ settings.support_title }}</h3>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
+                                <path d="M6 9.5L12 15.5L18 9.5" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>                        
+                            </button>
+                            <div x-show="expanded" x-cloak x-collapse.duration.300ms id="footer-pages">
+                                <ul class="flex flex-col gap-2 mt-2">
+                                    {% for link in settings.support_links %}
+                                        <li>
+                                            <a href="{{ link.url }}" class="{{ index == 0 ? 'text-primary' : '' }} text-custom-200 hover:text-primary transition-colors text-sm">{{ link.title }}</a>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        {# Desktop: Static #}
+                        <div class="hidden lg:block">
+                            <h3 class="font-semi-bold text-lg mb-4 text-right">{{ settings.support_title }}</h3>
+                            <ul class="flex flex-col gap-2">
+                                {% for index, link in settings.support_links %}
+                                    <li>
+                                        <a href="{{ link.url }}" class="{{ index == 0 ? 'text-primary' : '' }} text-custom-200 hover:text-primary transition-colors text-sm">{{ link.title }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="footer-column">
+            {# Social Media Icons #}
+            <ul class="flex justify-center lg:justify-start items-center gap-3 mb-4 flex-wrap" role="list">
+                {% if store.social_media.items.facebook %}
+                    <li>
+                        <a href="https://www.facebook.com/{{ store.social_media.items.facebook }}" target="_blank" class="hover:opacity-70 transition duration-300" aria-label="Facebook">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M25.667 13.9986C25.667 7.5587 20.4403 2.33203 14.0003 2.33203C7.56029 2.33203 2.33362 7.5587 2.33362 13.9986C2.33362 19.6454 6.34695 24.347 11.667 25.432V17.4986H9.33362V13.9986H11.667V11.082C11.667 8.83036 13.4986 6.99869 15.7503 6.99869H18.667V10.4987H16.3336C15.692 10.4987 15.167 11.0236 15.167 11.6654V13.9986H18.667V17.4986H15.167V25.607C21.0586 25.0238 25.667 20.0536 25.667 13.9986Z" fill="#3D0B17"/>
+                            </svg>
+                        </a>
+                    </li>
+                {% endif %}
+                
+                {% if store.social_media.items.instagram %}
+                    <li>
+                        <a href="https://www.instagram.com/{{ store.social_media.items.instagram }}" target="_blank" class="hover:opacity-70 transition duration-300" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <g clip-path="url(#clip0_167_1100)">
+                            <mask id="mask0_167_1100" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="28">
+                            <path d="M28 0H0V28H28V0Z" fill="white"/>
+                            </mask>
+                            <g mask="url(#mask0_167_1100)">
+                            <path d="M19.6849 9.69807C19.5634 9.38343 19.3773 9.09773 19.1387 8.85937C18.9002 8.621 18.6142 8.43527 18.2994 8.31411C17.8661 8.15359 17.4083 8.06874 16.9461 8.06328C16.1776 8.02828 15.9471 8.01953 14.0003 8.01953C12.0534 8.01953 11.823 8.02828 11.0544 8.06328C10.5918 8.06857 10.1335 8.15343 9.69966 8.31411C9.38503 8.43559 9.09932 8.62164 8.86096 8.86025C8.62259 9.09887 8.43685 9.38476 8.3157 9.69953C8.15517 10.1329 8.07033 10.5907 8.06487 11.0528C8.02987 11.8214 8.02112 12.0518 8.02112 13.9986C8.02112 15.9456 8.02987 16.176 8.06487 16.9446C8.07016 17.4072 8.15501 17.8654 8.3157 18.2993C8.43719 18.6139 8.62323 18.8996 8.86184 19.138C9.10045 19.3764 9.38635 19.5621 9.70112 19.6833C10.1345 19.8437 10.5923 19.9286 11.0544 19.9341C11.823 19.9691 12.0534 19.9778 14.0003 19.9778C15.9471 19.9778 16.1776 19.9691 16.9461 19.9341C17.4087 19.9288 17.8671 19.844 18.301 19.6833C18.6155 19.5618 18.9012 19.3757 19.1397 19.1372C19.378 18.8985 19.5638 18.6126 19.6849 18.2978C19.8454 17.8645 19.9302 17.4067 19.9357 16.9446C19.9707 16.176 19.9794 15.9456 19.9794 13.9986C19.9794 12.0518 19.9707 11.8214 19.9357 11.0528C19.9304 10.5902 19.8456 10.1319 19.6849 9.69807ZM14.0003 17.7436C13.2596 17.7436 12.5355 17.5241 11.9196 17.1126C11.3039 16.7011 10.8238 16.1162 10.5404 15.4318C10.2569 14.7475 10.1827 13.9945 10.3272 13.2681C10.4717 12.5417 10.8284 11.8743 11.3522 11.3506C11.8759 10.8268 12.5432 10.4702 13.2697 10.3257C13.9962 10.1812 14.7492 10.2553 15.4334 10.5388C16.1177 10.8223 16.7026 11.3022 17.1142 11.9181C17.5257 12.5339 17.7453 13.258 17.7453 13.9986C17.7453 14.9919 17.3507 15.9445 16.6484 16.6468C15.946 17.3492 14.9935 17.7436 14.0003 17.7436ZM17.8926 10.9814C17.7195 10.9814 17.5503 10.9301 17.4065 10.8339C17.2626 10.7378 17.1504 10.6011 17.0841 10.4413C17.0179 10.2814 17.0007 10.1054 17.0344 9.9357C17.0682 9.76597 17.1514 9.61005 17.2739 9.48768C17.3962 9.36531 17.5522 9.28198 17.7219 9.24821C17.8916 9.21445 18.0676 9.23178 18.2274 9.29801C18.3873 9.36423 18.524 9.47638 18.6202 9.62028C18.7162 9.76417 18.7676 9.93334 18.7676 10.1064C18.7676 10.3385 18.6754 10.561 18.5113 10.7251C18.3472 10.8892 18.1247 10.9814 17.8926 10.9814Z" fill="#3D0B17"/>
+                            <path d="M13.9995 16.4305C15.3421 16.4305 16.4306 15.342 16.4306 13.9994C16.4306 12.6568 15.3421 11.5684 13.9995 11.5684C12.6569 11.5684 11.5685 12.6568 11.5685 13.9994C11.5685 15.342 12.6569 16.4305 13.9995 16.4305Z" fill="#3D0B17"/>
+                            <path d="M14 0C11.231 0 8.52431 0.821086 6.22202 2.35942C3.91973 3.89776 2.12532 6.08427 1.06569 8.64244C0.00606618 11.2006 -0.271181 14.0155 0.269012 16.7313C0.809206 19.447 2.14258 21.9416 4.10051 23.8995C6.05845 25.8575 8.55301 27.1908 11.2687 27.731C13.9845 28.2712 16.7995 27.994 19.3576 26.9343C21.9157 25.8747 24.1023 24.0803 25.6406 21.778C27.179 19.4757 28 16.769 28 14C28 10.287 26.525 6.72601 23.8995 4.1005C21.274 1.475 17.713 0 14 0ZM21.2479 17.0071C21.2354 17.6117 21.1205 18.2098 20.9081 18.776C20.7209 19.2603 20.4344 19.7002 20.0673 20.0673C19.7002 20.4344 19.2603 20.7209 18.776 20.9081C18.2098 21.1205 17.6117 21.2354 17.0071 21.2479C16.2284 21.2829 15.9805 21.2916 14 21.2916C12.0195 21.2916 11.7716 21.2829 10.9929 21.2479C10.3883 21.2354 9.79019 21.1205 9.22397 20.9081C8.73968 20.7209 8.29987 20.4344 7.93272 20.0673C7.56557 19.7002 7.27917 19.2603 7.09188 18.776C6.87949 18.2098 6.7646 17.6117 6.75209 17.0071C6.71709 16.2284 6.70834 15.9805 6.70834 14C6.70834 12.0195 6.71709 11.7716 6.75209 10.9929C6.7646 10.3883 6.87949 9.79018 7.09188 9.22395C7.27917 8.73967 7.56557 8.29987 7.93272 7.93271C8.29987 7.56556 8.73968 7.27916 9.22397 7.09187C9.79019 6.87948 10.3883 6.7646 10.9929 6.75208C11.7716 6.71708 12.0195 6.70834 14 6.70834C15.9805 6.70834 16.2284 6.71708 17.0071 6.75208C17.6117 6.7646 18.2098 6.87948 18.776 7.09187C19.2603 7.27916 19.7002 7.56556 20.0673 7.93271C20.4344 8.29987 20.7209 8.73967 20.9081 9.22395C21.1205 9.79018 21.2354 10.3883 21.2479 10.9929C21.2829 11.7716 21.2916 12.0195 21.2916 14C21.2916 15.9805 21.2829 16.2284 21.2479 17.0071Z" fill="#3D0B17"/>
+                            </g>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_167_1100">
+                            <rect width="28" height="28" fill="white"/>
+                            </clipPath>
+                            </defs>
+                            </svg>
+                        </a>
+                    </li>
+                {% endif %}
+                
+                {% if store.social_media.items.tiktok %}
+                    <li>
+                        <a href="https://www.tiktok.com/@{{ store.social_media.items.tiktok }}" target="_blank" class="hover:opacity-70 transition duration-300" aria-label="TikTok">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_167_1110)">
+                            <path d="M14 0C21.732 0 28 6.26801 28 14C28 21.732 21.732 28 14 28C6.26801 28 0 21.732 0 14C0 6.26801 6.26801 0 14 0ZM14.3939 16.9753C14.3734 17.5625 14.1254 18.1191 13.7027 18.5271C13.28 18.935 12.7152 19.1631 12.1279 19.1628C10.8854 19.1628 9.85233 18.1473 9.85233 16.8873C9.85241 15.3824 11.305 14.254 12.8012 14.7178V11.9527C9.7825 11.5502 7.14024 13.8949 7.14014 16.8873C7.14014 19.801 9.55482 21.8748 12.1184 21.875C14.8659 21.875 17.0975 19.6436 17.0975 16.8873V11.3836C18.1939 12.1709 19.5101 12.5933 20.8598 12.5909V9.88733C20.8432 9.88811 19.2086 9.95951 18.0247 8.59277C17.4267 7.90986 17.0974 7.03272 17.0975 6.125H14.3939V16.9753Z" fill="#3D0B17"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_167_1110">
+                            <rect width="28" height="28" fill="white"/>
+                            </clipPath>
+                            </defs>
+                            </svg>                    
+                        </a>
+                    </li>
+                {% endif %}
+                
+                {% if store.social_media.items.twitter %}
+                    <li>
+                        <a href="https://twitter.com/{{ store.social_media.items.twitter }}" target="_blank" class="hover:opacity-70 transition duration-300" aria-label="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <g clip-path="url(#clip0_167_1112)">
+                            <mask id="mask0_167_1112" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="28">
+                            <path d="M28 0H0V28H28V0Z" fill="white"/>
+                            </mask>
+                            <g mask="url(#mask0_167_1112)">
+                            <path d="M13.731 0C21.3143 0 27.4616 6.14765 27.4618 13.731C27.4618 21.3145 21.3144 27.4618 13.731 27.4618C6.14765 27.4617 0 21.3144 0 13.731C0.000254844 6.14776 6.1478 0.000177501 13.731 0ZM11.9142 14.5196L5.57922 21.3642H7.00438L12.5518 15.3716L17.033 21.3642H21.8848L15.2348 12.4731L21.1324 6.10203H19.7061L14.5983 11.6211L10.4705 6.10203H5.61859L11.9142 14.5196ZM19.7882 20.3142H17.559L7.71531 7.15203H9.94438L19.7882 20.3142Z" fill="#3D0B17"/>
+                            </g>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_167_1112">
+                            <rect width="28" height="28" fill="white"/>
+                            </clipPath>
+                            </defs>
+                            </svg>
+                        </a>
+                    </li>
+                {% endif %}
+                
+                {% if store.social_media.items.snapchat %}
+                    <li>
+                        <a href="https://www.snapchat.com/add/{{ store.social_media.items.snapchat }}" target="_blank" class="hover:opacity-70 transition duration-300" aria-label="Snapchat">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <g clip-path="url(#clip0_167_1108)">
+                            <path d="M14 0C21.732 0 28 6.26801 28 14C28 21.732 21.732 28 14 28C6.26801 28 0 21.732 0 14C0 6.26801 6.26801 0 14 0ZM14.1376 6.125L13.8257 6.13183C13.1114 6.13187 10.7008 6.33649 9.56515 8.87985C9.18741 9.72956 9.2771 11.2114 9.35585 12.4055C9.3681 12.5784 9.37755 12.752 9.38577 12.9251C9.34657 12.964 9.19389 13.084 8.87477 13.084C8.61762 13.0839 8.31752 13.0063 7.98523 12.855C7.92748 12.8246 7.85727 12.8094 7.77502 12.8105C7.47852 12.8106 7.11668 13.006 7.0658 13.2788C6.99493 13.6568 7.53416 13.9312 7.85791 14.0598C7.92774 14.0834 8.00977 14.1148 8.10657 14.141C8.48457 14.2582 9.03919 14.4298 9.20719 14.8323C9.29679 15.0469 9.2666 15.3078 9.11741 15.615C9.11741 15.615 9.10971 15.6161 9.10971 15.6243C9.08189 15.6994 8.78474 16.3771 8.17664 17.0788C7.39265 17.9834 6.46452 18.5342 5.43115 18.7049C5.32179 18.7249 5.24298 18.8151 5.25171 18.9236C5.25171 18.9543 5.2668 18.9945 5.27905 19.033C5.43133 19.3882 6.21079 19.6879 7.51355 19.8866C7.63514 19.9067 7.69394 20.1056 7.76392 20.4292C7.79103 20.5578 7.81847 20.6909 7.86218 20.8308C7.91201 21.0022 8.04015 21.0307 8.1416 21.0308C8.23952 21.0308 8.36385 21.0057 8.51245 20.9795C8.74604 20.9323 9.07454 20.8702 9.48745 20.8702C9.72291 20.8687 9.95864 20.8884 10.1907 20.9282C10.6778 21.0106 11.0905 21.3073 11.5314 21.6195C12.1517 22.0526 12.8468 22.544 13.8881 22.544H14.1102C15.1436 22.544 15.8421 22.0525 16.4703 21.6238C16.9113 21.3114 17.3289 21.0112 17.8127 20.9325C18.0446 20.8942 18.2793 20.875 18.5143 20.8743C18.8421 20.8736 19.1695 20.907 19.4901 20.9752C19.612 21.0015 19.7363 21.0165 19.8609 21.0188H19.879C20.0197 21.0188 20.1018 20.9483 20.1413 20.8197C20.1781 20.6869 20.2108 20.553 20.2387 20.4181C20.3087 20.0944 20.3674 19.8947 20.4881 19.8755C21.7985 19.6725 22.571 19.3805 22.7235 19.0219C22.7421 18.9858 22.7514 18.948 22.7509 18.9091C22.7524 18.857 22.7351 18.8057 22.7021 18.7655C22.6691 18.7254 22.6226 18.6989 22.5714 18.6903C20.0628 18.2729 18.9357 15.7133 18.8928 15.6039C18.8928 15.6039 18.8852 15.6033 18.8851 15.597C18.7364 15.2925 18.6983 15.0226 18.7954 14.8126C18.9715 14.4147 19.5251 14.235 19.896 14.1214C19.993 14.0986 20.0756 14.0664 20.1455 14.0402C20.812 13.7708 20.9523 13.4975 20.9444 13.3181C20.9443 13.1267 20.7735 12.9435 20.5121 12.8456H20.5035C20.4101 12.8141 20.3008 12.7884 20.1917 12.7883C20.0977 12.7891 20.0044 12.8082 19.9182 12.8456C19.6067 12.9864 19.3336 13.0693 19.0834 13.0763C18.7959 13.0727 18.6559 12.9561 18.6168 12.9251C18.6238 12.7685 18.6355 12.6159 18.6425 12.4568L18.651 12.3978C18.7297 11.2079 18.8232 9.72099 18.4408 8.87136C17.305 6.32354 14.8943 6.12501 14.1811 6.125H14.1376Z" fill="#3D0B17"/>
+                            </g>
+                            <defs>
+                            <clipPath id="clip0_167_1108">
+                            <rect width="28" height="28" fill="white"/>
+                            </clipPath>
+                            </defs>
+                            </svg>
+                        </a>
+                    </li>
+                {% endif %}
+                
+                {% if store.social_media.items.youtube %}
+                    <li>
+                        <a href="https://www.youtube.com/{{ store.social_media.items.youtube }}" target="_blank" class="hover:opacity-70 transition duration-300" aria-label="YouTube">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g clip-path="url(#clip0_167_1118)">
+                                <mask id="mask0_167_1118" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="28">
+                                <path d="M28 0H0V28H28V0Z" fill="white"/>
+                                </mask>
+                                <g mask="url(#mask0_167_1118)">
+                                <path d="M12.1013 16.8507L16.8543 13.9991L12.1013 11.1475V16.8507Z" fill="#3D0B17"/>
+                                <path d="M14 0C6.2685 0 0 6.26762 0 14C0 21.7324 6.2685 28 14 28C21.7315 28 28 21.7315 28 14C28 6.2685 21.7315 0 14 0ZM21.602 14.6134C21.602 15.9259 21.4497 17.2384 21.4497 17.2384C21.4497 17.2384 21.301 18.3566 20.846 18.8475C20.2676 19.4932 19.6201 19.4967 19.3226 19.5352C17.1946 19.698 14 19.7032 14 19.7032C14 19.7032 10.0468 19.6648 8.8305 19.5405C8.49187 19.4731 7.73325 19.4924 7.154 18.8475C6.69812 18.3558 6.55025 17.2384 6.55025 17.2384C6.55025 17.2384 6.398 15.9268 6.398 14.6134V13.3831C6.398 12.0706 6.55025 10.759 6.55025 10.759C6.55025 10.759 6.699 9.64075 7.154 9.14812C7.73237 8.5015 8.37988 8.498 8.67737 8.46125C10.8045 8.29675 13.9965 8.29675 13.9965 8.29675H14.0035C14.0035 8.29675 17.1955 8.29675 19.3226 8.46125C19.6192 8.498 20.2676 8.5015 20.846 9.14725C21.3019 9.63988 21.4497 10.7581 21.4497 10.7581C21.4497 10.7581 21.602 12.0706 21.602 13.3831V14.6134Z" fill="#3D0B17"/>
+                                </g>
+                                </g>
+                                <defs>
+                                <clipPath id="clip0_167_1118">
+                                <rect width="28" height="28" fill="white"/>
+                                </clipPath>
+                                </defs>
+                            </svg>
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+
+            {# App Store Badges #}
+            {% if store.apps.ios_app_id or store.apps.android_package_name %}
+                <div class="flex justify-center gap-2 flex-wrap">
+                    {% if store.apps.ios_app_id %}
+                        <a href="https://apps.apple.com/app/id{{ store.apps.ios_app_id }}" target="_blank" rel="noopener noreferrer">
+                            <img src="{{ asset_url ~ 'app-store.svg' }}" alt="App Store" width="115" height="35" loading="lazy">
+                        </a>
+                    {% endif %}
+                    {% if store.apps.android_package_name %}
+                        <a href="https://play.google.com/store/apps/details?id={{ store.apps.android_package_name }}" target="_blank" rel="noopener noreferrer">
+                            <img src="{{ asset_url ~ 'google-play.svg' }}" alt="Google Play" width="115" height="35" loading="lazy">
+                        </a>
+                    {% endif %}
+                </div>
+            {% endif %}
+            {# VAT & Business Center #}
+            <div class="flex items-center gap-4">
+                {% if store.vat_settings.is_certificate_visible %}
+                    <a {% if store.vat_settings.tax_registration_certificate %}href="{{ store.vat_settings.tax_registration_certificate }}" target="_blank" rel="noopener noreferrer"{% endif %} 
+                        class="flex items-center justify-center w-12 h-12 hover:opacity-80 transition-opacity">
+                        <svg viewBox="0 0 350 450" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <g fill="none"><path d="M16.771,306.633 L333.229,306.633 C339.594,306.633 345.403,308.919 349.976,312.627 L349.976,17.859 C349.976,7.972 341.942,0 332.055,0 L18.007,0 C8.12,0 0.086,7.972 0.086,17.859 L0.086,312.627 C4.597,308.857 10.406,306.633 16.771,306.633" fill="#005B47"/><path d="M332.055,450 L17.945,450 C8.058,450 0.024,441.966 0.024,432.079 L0.024,333.885 C0.024,323.998 8.058,315.964 17.945,315.964 L332.055,315.964 C341.942,315.964 349.976,323.998 349.976,333.885 L349.976,432.079 C349.976,441.966 341.942,450 332.055,450" fill="#D4A007"/></g>
+                        </svg>
+                    </a>
+                {% endif %}
+                
+                {% if store.social_media.items.business_center %}
+                    <div class="flex gap-1">
+                        <img src="{{ asset_url ~ 'business_center.png' }}" alt="Business Center" width="40" height="40" loading="lazy">
+                        <div class="flex flex-col justify-center text-xs font-normal">
+                            <p>{{ locals.business_center }}</p>
+                            <p>{{ store.social_media.items.business_center }}</p>
+                        </div>
+                    </div>
+                {% endif %}
+            
+            </div>
+            {# Payment & Shipping Methods #}
+            <div class="flex items-center gap-2 flex-wrap justify-center">
+                {% for payment_method in store.payment_methods %}
+                    <a href="/shipping-and-payment" class="hover:opacity-80 transition-opacity">
+                        <img src="{{ imageUrl(payment_method.icon, { h: 80, q: 100 }) }}" alt="{{ payment_method.name }}" height="30" loading="lazy">
+                    </a>
+                {% endfor %}
+                
+                {% for shipping_method in store.shipping_methods %}
+                    <a href="/shipping-and-payment" class="hover:opacity-80 transition-opacity">
+                        <img src="{{ imageUrl(shipping_method.icon, { h: 80, q: 100 }) }}" alt="{{ shipping_method.name }}" height="30" loading="lazy">
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+        {# Copyright #}
+        <p class="text-center text-xs text-custom-200 pt-4">{{ store.copyrights | raw }}</p>
+    </div>
+</footer>
+
+{% schema %}
+{
+    "name":{
+        "ar":"اسفل الصفحة",
+        "en":"footer"
+    },
+    "icon":"fa fa-square",
+    "display":true,
+    "settings":{
+        "pages":{
+            "type":"fieldset",
+            "label":{
+                "ar":"صفحات الفوتر",
+                "en":"Footer Pages"
+            },
+            "icon":"font_awesome",
+            "expandable":true,
+            "settings":{
+                "hide":{
+                    "type":"checkbox",
+                    "label":{
+                        "ar":" ",
+                        "en":" "
+                    },
+                    "option":{
+                        "ar":"إخفاء",
+                        "en":"Hide"
+                    },
+                    "noLabel":true
+                },
+                "title":{
+                    "type":"text",
+                    "label":{
+                        "ar":"العنوان",
+                        "en":"Title"
+                    }
+                },
+                "links":{
+                    "type":"list",
+                    "settings_label":{
+                        "ar":"الروابط",
+                        "en":"Links"
+                    },
+                    "noLabel":true,
+                    "settings":{
+                        "title":{
+                            "type":"text",
+                            "label":{
+                                "ar":"العنوان",
+                                "en":"text"
+                            }
+                        },
+                        "url":{
+                            "type":"url",
+                            "label":{
+                                "ar":"الرابط",
+                                "en":"Link"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "products":{
+            "type":"fieldset",
+            "label":{
+                "ar":"منتجات الفوتر",
+                "en":"Footer Products"
+            },
+            "icon":"font_awesome",
+            "expandable":true,
+            "settings":{
+                "hide":{
+                    "type":"checkbox",
+                    "label":{
+                        "ar":" ",
+                        "en":" "
+                    },
+                    "option":{
+                        "ar":"إخفاء",
+                        "en":"Hide"
+                    },
+                    "noLabel":true
+                },
+                "title":{
+                    "type":"text",
+                    "label":{
+                        "ar":"العنوان",
+                        "en":"Title"
+                    }
+                },
+                "links":{
+                    "type":"list",
+                    "settings_label":{
+                        "ar":"الروابط",
+                        "en":"Links"
+                    },
+                    "noLabel":true,
+                    "settings":{
+                        "title":{
+                            "type":"text",
+                            "label":{
+                                "ar":"العنوان",
+                                "en":"text"
+                            }
+                        },
+                        "url":{
+                            "type":"url",
+                            "label":{
+                                "ar":"الرابط",
+                                "en":"Link"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "support":{
+            "type":"fieldset",
+            "label":{
+                "ar":"صفحات الدعم",
+                "en":"Support Pages"
+            },
+            "icon":"font_awesome",
+            "expandable":true,
+            "settings":{
+                "hide":{
+                    "type":"checkbox",
+                    "label":{
+                        "ar":" ",
+                        "en":" "
+                    },
+                    "option":{
+                        "ar":"إخفاء",
+                        "en":"Hide"
+                    },
+                    "noLabel":true
+                },
+                "title":{
+                    "type":"text",
+                    "label":{
+                        "ar":"العنوان",
+                        "en":"Title"
+                    }
+                },
+                "links":{
+                    "type":"list",
+                    "settings_label":{
+                        "ar":"الروابط",
+                        "en":"Links"
+                    },
+                    "noLabel":true,
+                    "settings":{
+                        "title":{
+                            "type":"text",
+                            "label":{
+                                "ar":"العنوان",
+                                "en":"text"
+                            }
+                        },
+                        "url":{
+                            "type":"url",
+                            "label":{
+                                "ar":"الرابط",
+                                "en":"Link"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "images": {
+            "type":"fieldset",
+            "label":{
+                "ar": "صور الفوتر",
+                "en": "footer Images"
+            },
+            "icon":"font_awesome",
+            "expandable":true,
+            "settings":{
+                "items": {
+                    "label": {
+                        "ar": "الصور",
+                        "en": "Images"
+                    },
+                    "type": "list",
+                    "noLabel": true,
+                    "maxItems": 4,
+                    "settings": {
+                        "image": {
+                            "type": "image",
+                            "label": {
+                                "ar": "الصورة",
+                                "en": "Image"
+                            },
+                            "info": {
+                                "ar": "ارفع صورة بحجم 800 * 600",
+                                "en": "Upload image (recommended: 800x600)"
+                            }
+                        }
+                    }
+                }
+            }  
+        }
+    }
+}
+{% endschema %}

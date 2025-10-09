@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ session.lang.code }}" dir="{{ session.lang.code == 'ar' ? 'rtl' : 'ltr' }}" class="scroll-smooth">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{ header_meta_tags | raw }}
+    <title>{{ store.name }} | {% block title %}{% endblock %}</title>
+    <link rel="shortcut icon" type="image/x-icon" href={{ store.icon }}>
+    <link rel="stylesheet" href="{{ assetUrl('style.css') }}">
+
+    <style>
+        :root {
+            --primary-color: {{store.colors.primary}};
+            --secondary-color: {{store.colors.secondary}};
+        }
+    </style>
+    <script defer src="{{ assetUrl('app.js') }}"></script>
+
+    {% block top_links %}{% endblock %}
+
+    {% if user_custom_css %}
+        <link rel="stylesheet" href="{{ user_custom_css }}">
+    {% endif %}
+</head>
+
+<body class=" max-w-full overflow-x-hidden bg-white" data-template="{{ template }}" style="direction:{{ session.lang.code == 'ar' ? 'rtl' : 'ltr' }}">
+
+    {% block top_scripts %}{% endblock %}
+    {% include 'toast.twig' %}
+
+    <div class="app {{ session.lang.code == 'ar' ? 'rtl' : 'ltr' }}">
+        {% block header %}{% endblock %}
+        {% block main_content %}{% endblock %}
+        {% block footer %}{% endblock %}
+    </div>
+
+    {{ zidapi_script|raw }}
+    {% block footer_scripts %}{% endblock %}
+
+</body>
+
+</html>

@@ -1,0 +1,146 @@
+<header class='header-section' x-data="{ openSearch: false }">
+ <nav x-data="{ isScrolled: false }"
+    @scroll.window="isScrolled = window.scrollY > 50"
+    :class="{ 
+      'transform translate-y-0 shadow-md': isScrolled, 
+      'transform -translate-y-full': !isScrolled && window.scrollY > 50 
+    }"
+    class="fixed top-0 left-0 w-full z-40 grid lg:grid-cols-3 grid-cols-2 py-3 lg:!px-[4rem] bg-white !px-[1rem] transition-transform duration-300 ease-in-out"
+>
+    {# Logo #}
+    {% set logoSrc = settings.header_logo ? settings.header_logo : store.logo %}
+    <div class="flex items-center lg:justify-center lg:order-1">
+        <a class="lg:w-20 py-1" href="/" aria-label="Go to homepage">
+            <img 
+                src="{{ imageUrl(logoSrc, { h: 80, q: 80 }) }}"
+                srcset="{{ imageUrl(logoSrc, { h: 80, q: 80 }) }} 1x, {{ imageUrl(logoSrc, { h: 160, q: 80 }) }} 2x"
+                width="100"
+                height="100"
+                alt="{{ store.name }}"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+            />
+        </a>
+    </div>
+    <div class="flex items-center gap-2.5 lg:gap-3 justify-end">
+      {# Search #}
+      <button aria-label="search" style="outline:none !important" type="button" @click="openSearch = !openSearch">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.4167 9.16699C17.4167 11.355 16.5475 13.4535 15.0004 15.0007C13.4532 16.5478 11.3548 17.417 9.16675 17.417C6.97871 17.417 4.8803 16.5478 3.33312 15.0007C1.78594 13.4535 0.916748 11.355 0.916748 9.16699C0.916748 6.97896 1.78594 4.88054 3.33312 3.33337C4.8803 1.78618 6.97871 0.916992 9.16675 0.916992C11.3548 0.916992 13.4532 1.78618 15.0004 3.33337C16.5475 4.88054 17.4167 6.97896 17.4167 9.16699Z" stroke="black" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M15.9848 20.7565C15.2421 21.1081 14.8745 20.6547 14.6605 20.1168C14.2423 19.0669 13.9164 17.9737 13.5333 16.906C13.2921 16.2375 13.481 15.6836 13.8846 15.2107C14.4872 14.5047 15.1281 13.8369 15.7477 13.1475C16.1705 12.677 16.6521 12.6551 17.1924 12.8747C18.3967 13.3667 19.6076 13.8416 20.7309 14.2899C21.1099 15.1236 20.7484 15.5752 20.3314 16.028C18.9057 17.5766 17.4905 19.1347 15.9848 20.7565Z" fill="black"/>
+        </svg>
+      </button> 
+
+      {# wishlist #}
+      <div>
+        <a href='{{ customer ? "/account-wishlist" : "/auth/login" }}' class="relative">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g clip-path="url(#clip0_70_223)">
+            <path d="M12.8334 18.7917C12.8334 18.7917 15.4651 16.2763 16.9538 14.696C17.6862 13.9187 18.415 13.1441 19.1446 12.3878C20.2447 11.2411 20.8575 9.71259 20.8542 8.1235C20.8575 6.53442 20.2447 5.00592 19.1446 3.85917C18.0391 2.71333 16.5285 2.0625 14.9463 2.0625C13.4827 2.06498 12.0737 2.61875 11.0001 3.6135C9.88236 2.57592 8.4011 2.02007 6.87673 2.06622C5.35236 2.11237 3.90745 2.75679 2.85456 3.86008C0.576639 6.22142 0.576639 10.0256 2.85456 12.3878L9.25839 18.7917" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M8.68129 22.899C8.17564 22.7377 8.1984 22.4402 8.33091 22.172C8.58942 21.6484 8.91055 21.1449 9.19345 20.6284C9.36986 20.3046 9.70072 20.1845 10.0982 20.1744C10.6917 20.1594 11.2868 20.1723 11.881 20.1694C12.2867 20.1675 12.5249 20.3436 12.6859 20.6259C13.0436 21.2559 13.4118 21.8825 13.75 22.4663C13.5671 22.9001 13.1988 22.9188 12.8037 22.9169C11.4526 22.9102 10.1023 22.9108 8.68129 22.899Z" fill="black"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_70_223">
+            <rect width="22" height="22" fill="white"/>
+            </clipPath>
+            </defs>
+          </svg>
+
+        </a>
+      </div>
+      
+      {# Cart #}
+      <div class="flex items-center justify-center gap-2">
+        <a class="relative !text-black hover:!opacity-75" href='/cart/view'> 
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7.86028 15.5761H18.6057C18.9644 15.5761 19.2775 15.2814 19.2775 14.8854C19.2775 14.4894 18.9644 14.1948 18.6057 14.1948H8.01664C7.49178 14.1948 7.16964 13.8263 7.08675 13.2649L6.93943 12.2981H18.6238C19.9681 12.2981 20.6588 11.4691 20.8521 10.1527L21.5887 5.28163C21.6084 5.16599 21.6208 5.04921 21.6256 4.93199C21.6256 4.49003 21.294 4.18596 20.7876 4.18596H5.75182L5.5766 3.01681C5.48468 2.30771 5.22696 1.94824 4.28803 1.94824H1.0556C0.687497 1.94824 0.37439 2.27117 0.37439 2.63967C0.37439 3.01681 0.687497 3.33935 1.056 3.33935H4.16782L5.64103 13.4491C5.83471 14.7566 6.52496 15.5761 7.86028 15.5761ZM20.0601 5.57628L19.4071 9.98689C19.3333 10.5577 19.0296 10.9077 18.4863 10.9077L6.7375 10.9168L5.95453 5.57628H20.0601Z" fill="black"/>
+          <path d="M15.2367 19.6279C14.8755 19.4896 14.8917 19.2346 14.9864 19.0048C15.171 18.5559 15.4004 18.1244 15.6025 17.6817C15.7285 17.4041 15.9648 17.3012 16.2488 17.2925C16.6727 17.2796 17.0977 17.2907 17.5222 17.2882C17.8119 17.2866 17.9821 17.4375 18.0971 17.6795C18.3526 18.2195 18.6156 18.7565 18.8572 19.257C18.7265 19.6288 18.4635 19.6449 18.1813 19.6432C17.2162 19.6374 16.2517 19.638 15.2367 19.6279Z" fill="black"/>
+          <path d="M8.95089 19.6279C8.58971 19.4896 8.60596 19.2346 8.70061 19.0048C8.88527 18.5559 9.11464 18.1244 9.31672 17.6817C9.44272 17.4041 9.67905 17.3012 9.963 17.2925C10.3869 17.2796 10.8119 17.2907 11.2364 17.2882C11.5262 17.2866 11.6963 17.4375 11.8113 17.6795C12.0668 18.2195 12.3298 18.7565 12.5714 19.257C12.4407 19.6288 12.1777 19.6449 11.8955 19.6432C10.9304 19.6374 9.96591 19.638 8.95089 19.6279Z" fill="black"/>
+          </svg>
+
+          <span x-cloak x-show="$store.cart.count > 0" class="absolute top-[1px] left-[2px] w-2 h-2 rounded-full bg-black"></span>
+        </a>
+      </div>
+
+      {# Sidemenu #}
+      {% include 'sidemenu.twig' %}
+    </div>
+
+  </nav>
+  
+  {# Spacer to prevent content jump when nav becomes fixed #}
+  <div class="h-[72px] lg:h-[80px]"></div>
+  
+  {% include 'header-search.twig' %}
+
+</header>
+{% schema %}
+{
+  "name": {
+    "ar": "اعلى الصفحة",
+    "en": "header"
+  },
+  "icon": "fa fa-square",
+  "display": true,
+  "settings": {
+  "header":{
+      "type":"fieldset",
+      "label":{
+          "ar":"رأس الصفحة",
+          "en":"Header"
+      },
+      "icon":"font_awesome",
+      "expandable":true,
+      "settings":{
+          "logo":{
+              "type":"image",
+              "label":{
+                  "ar":"الشعار",
+                  "en":"Logo"
+              },
+              "info":{
+                  "ar":"ارفع صورة بحجم 750 * 750 ",
+                  "en":"Upload image size 750 * 750"
+              }
+          }
+      }
+  },
+    "links_1": {
+      "type": "fieldset",
+      "label": {
+        "ar": "روابط مهمة",
+        "en": "Links"
+      },
+      "icon": "font_awesome",
+      "expandable": true,
+      "settings": {
+        "links": {
+          "type": "list",
+          "settings_label": {
+            "ar": "الرابط",
+            "en": "Link"
+          },
+          "noLabel": true,
+          "settings": {
+            "title": {
+              "type": "text",
+              "label": {
+                "ar": "العنوان",
+                "en": "text"
+              }
+            },
+            "url": {
+              "type": "url",
+              "label": {
+                "ar": "الرابط",
+                "en": "Link"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+{% endschema %}
